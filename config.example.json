@@ -1,0 +1,20 @@
+{
+  "uri": "neo4j+s://YOUR_INSTANCE.databases.neo4j.io",
+  "username": "neo4j",
+  "password": "YOUR_NEO4J_PASSWORD",
+  "database": "YOUR_DATABASE_NAME",
+  "graph_id": "love_story",
+  "model": "YOUR_MODEL_ID",
+  "reasoning_effort": "low",
+  "max_neighbor_nodes": 10,
+  "letter_count": 3,
+  "max_rounds": 3,
+  "inactivity_patience": 2,
+  "openai": {
+    "name": "NarrativeAPI",
+    "api_key": "YOUR_OPENAI_API_KEY",
+    "base_url": "https://api.openai.com/v1",
+    "timeout_seconds": 120,
+    "max_retries": 2
+  }
+}

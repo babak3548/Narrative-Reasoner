@@ -1,0 +1,366 @@
+{
+  "metadata": {
+    "purpose": "Final Narrative Graph Validation Rules",
+    "query_semantics": "Each Cypher query returns violations; zero rows means pass.",
+    "schema_source": "db_schema.json",
+    "schema_exported_at_utc": "2026-08-16T03:45:42.775533+00:00",
+    "connection_source": "config.json",
+    "credentials_included": false,
+    "tested_at_utc": "2026-08-20T02:40:29.260383+00:00",
+    "database": "YOUR_DATABASE_NAME",
+    "rule_count": 25,
+    "all_queries_executed": true
+  },
+  "rules": [
+    {
+      "id": "HR-01",
+      "type": "error",
+      "title": "Letter authorship and narration",
+      "description": "Returns each Letter that does not have exactly one Character writer and exactly one Narrator, has inconsistent writer or narrator IDs, or has a narrator character_id that does not match the writer.",
+      "cypher_query": "MATCH (letter:Letter)\nCALL (letter) {\n  OPTIONAL MATCH (writer)-[:WROTE]->(letter)\n  RETURN collect(DISTINCT writer) AS writers\n}\nCALL (letter) {\n  OPTIONAL MATCH (letter)-[:NARRATED_BY]->(narrator:Narrator)\n  RETURN collect(DISTINCT narrator) AS narrators\n}\nWITH letter, writers, narrators\nWHERE size(writers) <> 1\n   OR any(writer IN writers WHERE NOT writer:Character)\n   OR size(narrators) <> 1\n   OR any(narrator IN narrators WHERE narrator.character_id IS NULL)\n   OR (size(writers) = 1 AND letter.writer_id <> writers[0].id)\n   OR (size(narrators) = 1 AND letter.narrator_id <> narrators[0].id)\n   OR (size(writers) = 1 AND size(narrators) = 1\n       AND narrators[0].character_id <> writers[0].id)\nRETURN letter.graph_id AS graph_id, 'HR-01' AS rule_id,\n       letter.id AS entity_id, letter.label AS entity_label,\n       [writer IN writers | writer.id] AS writer_ids,\n       [narrator IN narrators | narrator.id] AS narrator_ids,\n       'Letter must have one Character writer who is also its narrator' AS detail\nORDER BY graph_id, entity_id",
+      "test": {
+        "status": "passed",
+        "tested_at_utc": "2026-08-20T02:40:29.260383+00:00",
+        "database": "YOUR_DATABASE_NAME",
+        "neo4j_server": "Neo4j/5.27-aura",
+        "violation_count": 1
+      }
+    },
+    {
+      "id": "HR-02",
+      "type": "error",
+      "title": "Letter recipient",
+      "description": "Returns Letters that have no Character recipient, have inconsistent ADDRESSED_TO and SENT_TO recipients, or have a receiver_id that does not identify those recipients.",
+      "cypher_query": "MATCH (letter:Letter)\nCALL (letter) {\n  OPTIONAL MATCH (letter)-[:ADDRESSED_TO]->(receiver)\n  RETURN collect(DISTINCT receiver) AS addressed\n}\nCALL (letter) {\n  OPTIONAL MATCH (letter)-[:SENT_TO]->(receiver)\n  RETURN collect(DISTINCT receiver) AS sent\n}\nWITH letter, addressed, sent,\n     [receiver IN addressed + sent WHERE receiver:Character | receiver.id] AS receiver_ids\nWHERE size(receiver_ids) = 0\n   OR any(receiver IN addressed + sent WHERE NOT receiver:Character)\n   OR letter.receiver_id IS NULL\n   OR NOT letter.receiver_id IN receiver_ids\n   OR any(receiver IN addressed WHERE NOT receiver.id IN [item IN sent | item.id])\n   OR any(receiver IN sent WHERE NOT receiver.id IN [item IN addressed | item.id])\nRETURN letter.graph_id AS graph_id, 'HR-02' AS rule_id,\n       letter.id AS entity_id, letter.label AS entity_label,\n       receiver_ids,\n       'Letter receiver is missing or inconsistent' AS detail\nORDER BY graph_id, entity_id",
+      "test": {
+        "status": "passed",
+        "tested_at_utc": "2026-08-20T02:40:29.260383+00:00",
+        "database": "YOUR_DATABASE_NAME",
+        "neo4j_server": "Neo4j/5.27-aura",
+        "violation_count": 0
+      }
+    },
+    {
+      "id": "HR-03",
+      "type": "error",
+      "title": "Letter writing time",
+      "description": "Returns Letters that do not have exactly one OCCURS_AT relationship to a TimePoint with a writing-time role, or whose timepoint_id is inconsistent with that relationship.",
+      "cypher_query": "MATCH (letter:Letter)\nCALL (letter) {\n  OPTIONAL MATCH (letter)-[occurs:OCCURS_AT]->(timepoint:TimePoint)\n  WHERE occurs.temporal_role IN ['writing time', 'writing_time', 'written_at']\n  RETURN collect(DISTINCT timepoint) AS writing_times\n}\nWITH letter, writing_times\nWHERE size(writing_times) <> 1\n   OR letter.timepoint_id IS NULL\n   OR (size(writing_times) = 1 AND letter.timepoint_id <> writing_times[0].id)\nRETURN letter.graph_id AS graph_id, 'HR-03' AS rule_id,\n       letter.id AS entity_id, letter.label AS entity_label,\n       [timepoint IN writing_times | timepoint.id] AS writing_time_ids,\n       'Letter must have one traceable writing time' AS detail\nORDER BY graph_id, entity_id",
+      "test": {
+        "status": "passed",
+        "tested_at_utc": "2026-08-20T02:40:29.260383+00:00",
+        "database": "YOUR_DATABASE_NAME",
+        "neo4j_server": "Neo4j/5.27-aura",
+        "violation_count": 0
+      }
+    },
+    {
+      "id": "HR-04",
+      "type": "error",
+      "title": "Writer knowledge boundary",
+      "description": "For explicit Secret content in MENTIONS, REVEALS, or HIDES, checks writer access through holders, knowledge relationships, knowledge_before, or a previously received Letter. Free-form analysis of Letter text is outside the schema's capabilities.",
+      "cypher_query": "MATCH (writer)-[:WROTE]->(letter:Letter)-[content:MENTIONS|REVEALS|HIDES]->(subject:Secret)\nOPTIONAL MATCH (before:KnowledgeState {graph_id: letter.graph_id, id: letter.knowledge_before})\nWHERE before.character_id = writer.id\nWITH DISTINCT writer, letter, subject, type(content) AS content_relation, before\nWHERE NOT (\n  writer.id IN coalesce(subject.holders, [])\n  OR subject.id IN coalesce(before.knows, [])\n  OR subject.id IN coalesce(before.believes, [])\n  OR subject.id IN coalesce(before.misunderstands, [])\n  OR EXISTS { MATCH (writer)-[:KNOWS|BELIEVES|MISUNDERSTANDS]->(subject) }\n  OR EXISTS {\n    MATCH (prior:Letter)-[:BEFORE*1..]->(letter)\n    WHERE prior.graph_id = letter.graph_id\n      AND EXISTS { MATCH (prior)-[:SENT_TO|ADDRESSED_TO]->(writer) }\n      AND EXISTS { MATCH (prior)-[:MENTIONS|REVEALS]->(subject) }\n  }\n)\nRETURN letter.graph_id AS graph_id, 'HR-04' AS rule_id,\n       letter.id AS entity_id, letter.label AS entity_label,\n       writer.id AS writer_id, subject.id AS inaccessible_subject_id,\n       content_relation,\n       'Writer has no represented knowledge/access path to this secret' AS detail\nORDER BY graph_id, entity_id, inaccessible_subject_id",
+      "test": {
+        "status": "passed",
+        "tested_at_utc": "2026-08-20T02:40:29.260383+00:00",
+        "database": "YOUR_DATABASE_NAME",
+        "neo4j_server": "Neo4j/5.27-aura",
+        "violation_count": 2
+      }
+    },
+    {
+      "id": "HR-05",
+      "type": "error",
+      "title": "Contradictory knowledge and ignorance",
+      "description": "Reports overlap between knows and does_not_know in one KnowledgeState, or KNOWS and DOES_NOT_KNOW relationships with the same temporal context.",
+      "cypher_query": "MATCH (state:KnowledgeState)\nUNWIND [subject_id IN coalesce(state.knows, [])\n        WHERE subject_id IN coalesce(state.does_not_know, [])] AS subject_id\nRETURN state.graph_id AS graph_id, 'HR-05' AS rule_id,\n       state.id AS entity_id, state.label AS entity_label,\n       subject_id, state.valid_at AS temporal_context,\n       'Same KnowledgeState contains KNOWS and DOES_NOT_KNOW' AS detail\nUNION ALL\nMATCH (character:Character)-[knows:KNOWS]->(subject)<-[not_knows:DOES_NOT_KNOW]-(character)\nWHERE coalesce(knows.valid_from, '') = coalesce(not_knows.valid_during, '')\nRETURN character.graph_id AS graph_id, 'HR-05' AS rule_id,\n       character.id AS entity_id, character.label AS entity_label,\n       subject.id AS subject_id,\n       coalesce(knows.valid_from, not_knows.valid_during) AS temporal_context,\n       'Character has KNOWS and DOES_NOT_KNOW in the same temporal context' AS detail\nORDER BY graph_id, entity_id, subject_id",
+      "test": {
+        "status": "passed",
+        "tested_at_utc": "2026-08-20T02:40:29.260383+00:00",
+        "database": "YOUR_DATABASE_NAME",
+        "neo4j_server": "Neo4j/5.27-aura",
+        "violation_count": 0
+      }
+    },
+    {
+      "id": "HR-06",
+      "type": "error",
+      "title": "Source of knowledge acquisition",
+      "description": "Finds newly added knows, believes, or misunderstands topics along a BEFORE chain in the knowledge_progression layer and reports states without a CHANGES relationship that has a traceable narrative source and previous_state.",
+      "cypher_query": "MATCH (previous:KnowledgeState)-[progress:BEFORE]->(current:KnowledgeState)\nWHERE progress.layer = 'knowledge_progression'\nWITH previous, current,\n     [item IN coalesce(current.knows, [])\n      WHERE NOT item IN coalesce(previous.knows, [])] +\n     [item IN coalesce(current.believes, [])\n      WHERE NOT item IN coalesce(previous.believes, [])] +\n     [item IN coalesce(current.misunderstands, [])\n      WHERE NOT item IN coalesce(previous.misunderstands, [])] AS acquired\nWHERE size(acquired) > 0\n  AND NOT EXISTS {\n    MATCH (source)-[change:CHANGES]->(current)\n    WHERE (source:Letter OR source:Event OR source:Action OR source:Fragment\n           OR source:Character OR source:Claim)\n      AND change.previous_state = previous.id\n  }\nRETURN current.graph_id AS graph_id, 'HR-06' AS rule_id,\n       current.id AS entity_id, current.label AS entity_label,\n       previous.id AS previous_state_id, acquired AS acquired_subject_ids,\n       'Knowledge acquisition has no traceable CHANGES source' AS detail\nORDER BY graph_id, entity_id",
+      "test": {
+        "status": "passed",
+        "tested_at_utc": "2026-08-20T02:40:29.260383+00:00",
+        "database": "YOUR_DATABASE_NAME",
+        "neo4j_server": "Neo4j/5.27-aura",
+        "violation_count": 0
+      }
+    },
+    {
+      "id": "HR-07",
+      "type": "error",
+      "title": "Knowledge acquired after receiving and reading a Letter",
+      "description": "Treats CHANGES from a Letter to a KnowledgeState as evidence that the Letter was read, then checks the knowledge-state owner, the Letter recipient, and the temporal order from the Letter to valid_at.",
+      "cypher_query": "MATCH (letter:Letter)-[:CHANGES]->(state:KnowledgeState)\nCALL (letter) {\n  OPTIONAL MATCH (letter)-[:SENT_TO|ADDRESSED_TO]->(receiver:Character)\n  RETURN collect(DISTINCT receiver.id) AS receiver_ids\n}\nOPTIONAL MATCH (letter)-[:OCCURS_AT]->(letter_time:TimePoint)\nOPTIONAL MATCH (state_time:TimePoint {graph_id: state.graph_id, id: state.valid_at})\nWITH DISTINCT letter, state, receiver_ids, letter_time, state_time\nWHERE NOT state.character_id IN receiver_ids\n   OR letter_time IS NULL\n   OR state_time IS NULL\n   OR NOT (letter_time = state_time\n           OR EXISTS { MATCH (letter_time)-[:BEFORE*1..]->(state_time) })\nRETURN letter.graph_id AS graph_id, 'HR-07' AS rule_id,\n       letter.id AS entity_id, letter.label AS entity_label,\n       state.id AS knowledge_state_id, state.character_id AS knowledge_owner_id,\n       receiver_ids,\n       'Letter-based knowledge is assigned to a non-receiver or too early' AS detail\nORDER BY graph_id, entity_id, knowledge_state_id",
+      "test": {
+        "status": "passed",
+        "tested_at_utc": "2026-08-20T02:40:29.260383+00:00",
+        "database": "YOUR_DATABASE_NAME",
+        "neo4j_server": "Neo4j/5.27-aura",
+        "violation_count": 0
+      }
+    },
+    {
+      "id": "HR-08",
+      "type": "error",
+      "title": "Reply sequence and role reversal",
+      "description": "Checks every RESPONDS_TO relationship between two Letters: the reply must occur after the previous Letter, the reply writer must be the previous recipient, and the reply narrator must represent that same Character.",
+      "cypher_query": "MATCH (reply:Letter)-[:RESPONDS_TO]->(previous:Letter)\nCALL (previous) {\n  OPTIONAL MATCH (previous)-[:SENT_TO|ADDRESSED_TO]->(receiver:Character)\n  RETURN collect(DISTINCT receiver.id) AS previous_receiver_ids\n}\nCALL (reply) {\n  OPTIONAL MATCH (writer)-[:WROTE]->(reply)\n  RETURN collect(DISTINCT writer) AS reply_writers\n}\nCALL (reply) {\n  OPTIONAL MATCH (reply)-[:NARRATED_BY]->(narrator:Narrator)\n  RETURN collect(DISTINCT narrator) AS reply_narrators\n}\nOPTIONAL MATCH (previous)-[:OCCURS_AT]->(previous_time:TimePoint)\nOPTIONAL MATCH (reply)-[:OCCURS_AT]->(reply_time:TimePoint)\nWITH DISTINCT reply, previous, previous_receiver_ids, reply_writers,\n     reply_narrators, previous_time, reply_time\nWHERE size(reply_writers) <> 1\n   OR NOT reply_writers[0].id IN previous_receiver_ids\n   OR size(reply_narrators) <> 1\n   OR reply_narrators[0].character_id <> reply_writers[0].id\n   OR previous_time IS NULL OR reply_time IS NULL\n   OR NOT EXISTS { MATCH (previous_time)-[:BEFORE*1..]->(reply_time) }\nRETURN reply.graph_id AS graph_id, 'HR-08' AS rule_id,\n       reply.id AS entity_id, reply.label AS entity_label,\n       previous.id AS previous_letter_id, previous_receiver_ids,\n       [writer IN reply_writers | writer.id] AS reply_writer_ids,\n       'Reply order or writer/receiver/narrator role reversal is invalid' AS detail\nORDER BY graph_id, entity_id",
+      "test": {
+        "status": "passed",
+        "tested_at_utc": "2026-08-20T02:40:29.260383+00:00",
+        "database": "YOUR_DATABASE_NAME",
+        "neo4j_server": "Neo4j/5.27-aura",
+        "violation_count": 2
+      }
+    },
+    {
+      "id": "HR-09",
+      "type": "error",
+      "title": "Valid temporal position",
+      "description": "Reports major Events, all Actions, and Letters with is_narrative_action when they do not have exactly one TimePoint or their timepoint_id is inconsistent with it.",
+      "cypher_query": "MATCH (entity)\nWHERE (entity:Event AND entity.major_event = true)\n   OR entity:Action\n   OR (entity:Letter AND entity.is_narrative_action = true)\nCALL (entity) {\n  OPTIONAL MATCH (entity)-[:OCCURS_AT]->(timepoint:TimePoint)\n  RETURN collect(DISTINCT timepoint) AS timepoints\n}\nWITH entity, timepoints\nWHERE size(timepoints) <> 1\n   OR (entity.timepoint_id IS NOT NULL\n       AND size(timepoints) = 1\n       AND entity.timepoint_id <> timepoints[0].id)\nRETURN entity.graph_id AS graph_id, 'HR-09' AS rule_id,\n       entity.id AS entity_id, entity.label AS entity_label,\n       labels(entity) AS entity_types,\n       [timepoint IN timepoints | timepoint.id] AS timepoint_ids,\n       'Major or temporally significant entity lacks one valid temporal position' AS detail\nORDER BY graph_id, entity_id",
+      "test": {
+        "status": "passed",
+        "tested_at_utc": "2026-08-20T02:40:29.260383+00:00",
+        "database": "YOUR_DATABASE_NAME",
+        "neo4j_server": "Neo4j/5.27-aura",
+        "violation_count": 0
+      }
+    },
+    {
+      "id": "HR-10",
+      "type": "error",
+      "title": "Temporal consistency",
+      "description": "Finds pairs of TimePoints where both a BEFORE path and an AFTER path lead from the first point to the second; Events obtain their positions through OCCURS_AT relationships to these points.",
+      "cypher_query": "MATCH (first:TimePoint), (second:TimePoint)\nWHERE first.graph_id = second.graph_id AND first.id <> second.id\n  AND EXISTS { MATCH (first)-[:BEFORE*1..]->(second) }\n  AND EXISTS { MATCH (first)-[:AFTER*1..]->(second) }\nOPTIONAL MATCH (first_event:Event)-[:OCCURS_AT]->(first)\nOPTIONAL MATCH (second_event:Event)-[:OCCURS_AT]->(second)\nRETURN first.graph_id AS graph_id, 'HR-10' AS rule_id,\n       first.id AS entity_id, first.label AS entity_label,\n       second.id AS conflicting_with_id,\n       collect(DISTINCT first_event.id) AS first_event_ids,\n       collect(DISTINCT second_event.id) AS second_event_ids,\n       'Temporal position is both BEFORE and AFTER the same position' AS detail\nORDER BY graph_id, entity_id, conflicting_with_id",
+      "test": {
+        "status": "passed",
+        "tested_at_utc": "2026-08-20T02:40:29.260383+00:00",
+        "database": "YOUR_DATABASE_NAME",
+        "neo4j_server": "Neo4j/5.27-aura",
+        "violation_count": 0
+      }
+    },
+    {
+      "id": "HR-11",
+      "type": "error",
+      "title": "Absence of temporal cycles",
+      "description": "Finds directed cycles separately in BEFORE and AFTER. Separation is required because recording both A-BEFORE-B and B-AFTER-A is a consistent representation of one ordering in this model.",
+      "cypher_query": "MATCH path = (entity)-[:BEFORE*1..]->(entity)\nRETURN DISTINCT entity.graph_id AS graph_id, 'HR-11' AS rule_id,\n       entity.id AS entity_id, entity.label AS entity_label,\n       'BEFORE' AS relationship_type,\n       [node IN nodes(path) | node.id] AS cycle_node_ids,\n       'Temporal cycle found' AS detail\nUNION ALL\nMATCH path = (entity)-[:AFTER*1..]->(entity)\nRETURN DISTINCT entity.graph_id AS graph_id, 'HR-11' AS rule_id,\n       entity.id AS entity_id, entity.label AS entity_label,\n       'AFTER' AS relationship_type,\n       [node IN nodes(path) | node.id] AS cycle_node_ids,\n       'Temporal cycle found' AS detail\nORDER BY graph_id, relationship_type, entity_id",
+      "test": {
+        "status": "passed",
+        "tested_at_utc": "2026-08-20T02:40:29.260383+00:00",
+        "database": "YOUR_DATABASE_NAME",
+        "neo4j_server": "Neo4j/5.27-aura",
+        "violation_count": 0
+      }
+    },
+    {
+      "id": "HR-12",
+      "type": "error",
+      "title": "Cause precedes effect",
+      "description": "Checks each CAUSES relationship against OCCURS_AT at both endpoints and reports a relationship when either time is unknown or the cause TimePoint has no BEFORE path to the effect TimePoint.",
+      "cypher_query": "MATCH (cause)-[:CAUSES]->(effect)\nOPTIONAL MATCH (cause)-[:OCCURS_AT]->(cause_time:TimePoint)\nOPTIONAL MATCH (effect)-[:OCCURS_AT]->(effect_time:TimePoint)\nWITH DISTINCT cause, effect, cause_time, effect_time\nWHERE cause_time IS NULL OR effect_time IS NULL\n   OR NOT EXISTS { MATCH (cause_time)-[:BEFORE*1..]->(effect_time) }\nRETURN cause.graph_id AS graph_id, 'HR-12' AS rule_id,\n       cause.id AS entity_id, cause.label AS entity_label,\n       effect.id AS effect_id,\n       cause_time.id AS cause_time_id, effect_time.id AS effect_time_id,\n       'Cause lacks a strict, traceable temporal precedence over effect' AS detail\nORDER BY graph_id, entity_id, effect_id",
+      "test": {
+        "status": "passed",
+        "tested_at_utc": "2026-08-20T02:40:29.260383+00:00",
+        "database": "YOUR_DATABASE_NAME",
+        "neo4j_server": "Neo4j/5.27-aura",
+        "violation_count": 16
+      }
+    },
+    {
+      "id": "HR-13",
+      "type": "error",
+      "title": "Traceable cause for major developments",
+      "description": "Reports major Events, Denouements, and explicit changes between a Character's initial and final states when they have no incoming CAUSES relationship.",
+      "cypher_query": "MATCH (development)\nWHERE ((development:Event AND development.major_event = true)\n    OR development:Denouement\n    OR (development:Character\n        AND development.initial_shadow_status IS NOT NULL\n        AND development.final_shadow_status IS NOT NULL\n        AND development.initial_shadow_status <> development.final_shadow_status))\n  AND NOT EXISTS { MATCH ()-[:CAUSES]->(development) }\nRETURN development.graph_id AS graph_id, 'HR-13' AS rule_id,\n       development.id AS entity_id, development.label AS entity_label,\n       labels(development) AS entity_types,\n       'Major development has no incoming traceable cause' AS detail\nORDER BY graph_id, entity_id",
+      "test": {
+        "status": "passed",
+        "tested_at_utc": "2026-08-20T02:40:29.260383+00:00",
+        "database": "YOUR_DATABASE_NAME",
+        "neo4j_server": "Neo4j/5.27-aura",
+        "violation_count": 3
+      }
+    },
+    {
+      "id": "HR-14",
+      "type": "error",
+      "title": "Secret access and revelation",
+      "description": "Checks REVEALS relationships: a Secret must have an initial status and reveal path, the source must appear in reveal_path, and when the source is a Letter its writer must have access through holders, KNOWS, or knowledge_before.",
+      "cypher_query": "MATCH (source)-[:REVEALS]->(secret:Secret)\nOPTIONAL MATCH (writer)-[:WROTE]->(source)\nOPTIONAL MATCH (before:KnowledgeState {graph_id: source.graph_id, id: source.knowledge_before})\nWHERE before.character_id = writer.id\nWITH DISTINCT source, secret, writer, before\nWHERE secret.initial_status IS NULL OR trim(toString(secret.initial_status)) = ''\n   OR source.id IS NULL OR NOT source.id IN coalesce(secret.reveal_path, [])\n   OR (source:Letter AND (\n       writer IS NULL OR NOT writer:Character OR NOT (\n         writer.id IN coalesce(secret.holders, [])\n         OR secret.id IN coalesce(before.knows, [])\n         OR EXISTS { MATCH (writer)-[:KNOWS]->(secret) }\n       )\n   ))\nRETURN source.graph_id AS graph_id, 'HR-14' AS rule_id,\n       source.id AS entity_id, source.label AS entity_label,\n       secret.id AS secret_id, writer.id AS writer_id,\n       'Secret existence/reveal path or revealer access is invalid' AS detail\nORDER BY graph_id, entity_id, secret_id",
+      "test": {
+        "status": "passed",
+        "tested_at_utc": "2026-08-20T02:40:29.260383+00:00",
+        "database": "YOUR_DATABASE_NAME",
+        "neo4j_server": "Neo4j/5.27-aura",
+        "violation_count": 4
+      }
+    },
+    {
+      "id": "HR-15",
+      "type": "error",
+      "title": "Logical contradiction",
+      "description": "Reports two Claims with the same subject_id and explicit true and false statuses unless truth_status indicates uncertainty, false belief, misleading information, misunderstanding, deception, conflicting testimony, or error.",
+      "cypher_query": "MATCH (first:Claim)-[:CONTRADICTS]-(second:Claim)\nWHERE first.graph_id = second.graph_id AND first.id < second.id\n  AND first.subject_id = second.subject_id\n  AND ((toLower(first.truth_status) STARTS WITH 'true'\n        AND toLower(second.truth_status) STARTS WITH 'false')\n       OR (toLower(first.truth_status) STARTS WITH 'false'\n           AND toLower(second.truth_status) STARTS WITH 'true'))\n  AND none(marker IN ['uncertain', 'belief', 'misleading', 'misunderstanding',\n                      'deception', 'testimony', 'error', 'partial']\n           WHERE toLower(first.truth_status) CONTAINS marker\n              OR toLower(second.truth_status) CONTAINS marker)\nRETURN first.graph_id AS graph_id, 'HR-15' AS rule_id,\n       first.id AS entity_id, first.label AS entity_label,\n       second.id AS conflicting_claim_id, first.subject_id AS subject_id,\n       first.truth_status AS first_truth_status,\n       second.truth_status AS second_truth_status,\n       'Same proposition is explicitly true and false without an exception marker' AS detail\nORDER BY graph_id, entity_id",
+      "test": {
+        "status": "passed",
+        "tested_at_utc": "2026-08-20T02:40:29.260383+00:00",
+        "database": "YOUR_DATABASE_NAME",
+        "neo4j_server": "Neo4j/5.27-aura",
+        "violation_count": 0
+      }
+    },
+    {
+      "id": "WR-01",
+      "type": "warning",
+      "title": "Letter narrative function",
+      "description": "Warns about a Letter that has neither a meaningful narrative_function nor a relationship representing narrative change or effect.",
+      "cypher_query": "MATCH (letter:Letter)\nWHERE (letter.narrative_function IS NULL\n       OR trim(toString(letter.narrative_function)) = '')\n  AND NOT EXISTS {\n    MATCH (letter)-[:CHANGES|CAUSES|REVEALS|HIDES|CONTRADICTS|INTENSIFIES|PROVOKES]->()\n  }\nRETURN letter.graph_id AS graph_id, 'WR-01' AS rule_id,\n       letter.id AS entity_id, letter.label AS entity_label,\n       'Letter has no represented narrative function' AS detail\nORDER BY graph_id, entity_id",
+      "test": {
+        "status": "passed",
+        "tested_at_utc": "2026-08-20T02:40:29.260383+00:00",
+        "database": "YOUR_DATABASE_NAME",
+        "neo4j_server": "Neo4j/5.27-aura",
+        "violation_count": 0
+      }
+    },
+    {
+      "id": "WR-02",
+      "type": "warning",
+      "title": "Intended effect on the recipient",
+      "description": "Warns about a Letter with an empty intended_effect or no Character recipient on whom that effect can operate.",
+      "cypher_query": "MATCH (letter:Letter)\nWHERE letter.intended_effect IS NULL\n   OR trim(toString(letter.intended_effect)) = ''\n   OR NOT EXISTS { MATCH (letter)-[:SENT_TO|ADDRESSED_TO]->(:Character) }\nRETURN letter.graph_id AS graph_id, 'WR-02' AS rule_id,\n       letter.id AS entity_id, letter.label AS entity_label,\n       letter.intended_effect AS intended_effect,\n       'Letter lacks a clear intended effect or receiver' AS detail\nORDER BY graph_id, entity_id",
+      "test": {
+        "status": "passed",
+        "tested_at_utc": "2026-08-20T02:40:29.260383+00:00",
+        "database": "YOUR_DATABASE_NAME",
+        "neo4j_server": "Neo4j/5.27-aura",
+        "violation_count": 0
+      }
+    },
+    {
+      "id": "WR-03",
+      "type": "warning",
+      "title": "Subsequent narrative consequence of a Letter",
+      "description": "Warns about important Letters with is_narrative_action=true when they have no CAUSES, REVEALS, HIDES, CONTRADICTS, INTENSIFIES, CHANGES, or PROVOKES relationship to a consequence.",
+      "cypher_query": "MATCH (letter:Letter)\nWHERE letter.is_narrative_action = true\n  AND NOT EXISTS {\n    MATCH (letter)-[:CAUSES|REVEALS|HIDES|CONTRADICTS|INTENSIFIES|CHANGES|PROVOKES]->()\n  }\nRETURN letter.graph_id AS graph_id, 'WR-03' AS rule_id,\n       letter.id AS entity_id, letter.label AS entity_label,\n       'Important letter has no represented later narrative consequence' AS detail\nORDER BY graph_id, entity_id",
+      "test": {
+        "status": "passed",
+        "tested_at_utc": "2026-08-20T02:40:29.260383+00:00",
+        "database": "YOUR_DATABASE_NAME",
+        "neo4j_server": "Neo4j/5.27-aura",
+        "violation_count": 0
+      }
+    },
+    {
+      "id": "WR-04",
+      "type": "warning",
+      "title": "Narrative effect of a Secret",
+      "description": "Warns about Secrets with narrative_effect when they have no observable effect, and reports a revelation that does not lead directly or through a CAUSES path to a KnowledgeState containing the same Secret.",
+      "cypher_query": "MATCH (secret:Secret)\nWHERE secret.narrative_effect IS NOT NULL\n  AND trim(toString(secret.narrative_effect)) <> ''\n  AND NOT EXISTS { MATCH ()-[:REVEALS|HIDES]->(secret) }\n  AND NOT EXISTS { MATCH (secret)-[:CAUSES|CHANGES|INTENSIFIES|SUPPORTED_BY]->() }\nRETURN secret.graph_id AS graph_id, 'WR-04' AS rule_id,\n       secret.id AS entity_id, secret.label AS entity_label,\n       'Major secret has no observable narrative effect' AS detail\nUNION ALL\nMATCH (source)-[:REVEALS]->(secret:Secret)\nWHERE NOT EXISTS {\n  MATCH (source)-[:CHANGES]->(state:KnowledgeState)\n  WHERE secret.id IN coalesce(state.knows, [])\n     OR secret.id IN coalesce(state.believes, [])\n     OR secret.id IN coalesce(state.misunderstands, [])\n}\nAND NOT EXISTS {\n  MATCH (source)-[:CAUSES*1..3]->(event)-[:CHANGES]->(state:KnowledgeState)\n  WHERE secret.id IN coalesce(state.knows, [])\n     OR secret.id IN coalesce(state.believes, [])\n     OR secret.id IN coalesce(state.misunderstands, [])\n}\nRETURN source.graph_id AS graph_id, 'WR-04' AS rule_id,\n       source.id AS entity_id, source.label AS entity_label,\n       'Revelation of ' + secret.id + ' has no represented knowledge-state update' AS detail\nORDER BY graph_id, entity_id",
+      "test": {
+        "status": "passed",
+        "tested_at_utc": "2026-08-20T02:40:29.260383+00:00",
+        "database": "YOUR_DATABASE_NAME",
+        "neo4j_server": "Neo4j/5.27-aura",
+        "violation_count": 9
+      }
+    },
+    {
+      "id": "WR-05",
+      "type": "warning",
+      "title": "Motif and theme support",
+      "description": "Warns about a significant Motif when it lacks a SYMBOLIZES or INTENSIFIES link to a Theme or lacks a MENTIONS context; a recurrent Motif must appear in more than one context.",
+      "cypher_query": "MATCH (motif:Motif)\nCALL (motif) {\n  OPTIONAL MATCH (context)-[:MENTIONS]->(motif)\n  WHERE context:Letter OR context:Fragment OR context:Event\n  RETURN collect(DISTINCT context) AS contexts\n}\nWITH motif, contexts\nWHERE NOT EXISTS { MATCH (motif)-[:SYMBOLIZES|INTENSIFIES]->(:Theme) }\n   OR size(contexts) = 0\n   OR (motif.recurrent = true AND size(contexts) < 2)\nRETURN motif.graph_id AS graph_id, 'WR-05' AS rule_id,\n       motif.id AS entity_id, motif.label AS entity_label,\n       size(contexts) AS context_count,\n       'Motif lacks theme support, narrative context, or repeated appearances' AS detail\nORDER BY graph_id, entity_id",
+      "test": {
+        "status": "passed",
+        "tested_at_utc": "2026-08-20T02:40:29.260383+00:00",
+        "database": "YOUR_DATABASE_NAME",
+        "neo4j_server": "Neo4j/5.27-aura",
+        "violation_count": 1
+      }
+    },
+    {
+      "id": "WR-06",
+      "type": "warning",
+      "title": "Theme support",
+      "description": "Because the schema has no main indicator, treats every Theme as primary and warns about a Theme supported by fewer than two distinct narrative elements through SYMBOLIZES or INTENSIFIES.",
+      "cypher_query": "MATCH (theme:Theme)\nCALL (theme) {\n  OPTIONAL MATCH (element)-[:SYMBOLIZES|INTENSIFIES]->(theme)\n  WHERE element:Motif OR element:Event OR element:Letter OR element:Character\n     OR element:Emotion OR element:Fragment OR element:Denouement\n  RETURN collect(DISTINCT element) AS supporting_elements\n}\nWITH theme, supporting_elements\nWHERE size(supporting_elements) < 2\nRETURN theme.graph_id AS graph_id, 'WR-06' AS rule_id,\n       theme.id AS entity_id, theme.label AS entity_label,\n       [element IN supporting_elements | element.id] AS supporting_element_ids,\n       'Theme is supported by fewer than two narrative elements' AS detail\nORDER BY graph_id, entity_id",
+      "test": {
+        "status": "passed",
+        "tested_at_utc": "2026-08-20T02:40:29.260383+00:00",
+        "database": "YOUR_DATABASE_NAME",
+        "neo4j_server": "Neo4j/5.27-aura",
+        "violation_count": 7
+      }
+    },
+    {
+      "id": "WR-07",
+      "type": "warning",
+      "title": "Character development",
+      "description": "Treats a Character with an explicit state change or a main or focal role as major and warns when fewer than two distinct items from Letters, Actions, knowledge, goals, causes, or emotions provide evidence of development.",
+      "cypher_query": "MATCH (character:Character)\nWHERE (character.initial_shadow_status IS NOT NULL\n       AND character.final_shadow_status IS NOT NULL\n       AND character.initial_shadow_status <> character.final_shadow_status)\n   OR toLower(character.role) CONTAINS 'main'\n   OR toLower(character.role) CONTAINS 'major'\n   OR toLower(character.role) CONTAINS 'protagonist'\n   OR character.role CONTAINS 'main'\n   OR character.role CONTAINS 'focal'\nCALL (character) {\n  OPTIONAL MATCH (character)-[relation]-(evidence)\n  WHERE type(relation) IN ['WROTE', 'SENT_TO', 'ADDRESSED_TO', 'KNOWS',\n                           'DOES_NOT_KNOW', 'CHANGES', 'CAUSES',\n                           'HAS_EMOTION', 'HAS_GOAL']\n    AND (evidence:Letter OR evidence:Event OR evidence:Action\n         OR evidence:KnowledgeState OR evidence:Emotion OR evidence:NarrativeGoal)\n  RETURN collect(DISTINCT evidence) AS evidence_items\n}\nWITH character, evidence_items\nWHERE size(evidence_items) < 2\nRETURN character.graph_id AS graph_id, 'WR-07' AS rule_id,\n       character.id AS entity_id, character.label AS entity_label,\n       [item IN evidence_items | item.id] AS evidence_ids,\n       'Major character development has fewer than two traceable evidence items' AS detail\nORDER BY graph_id, entity_id",
+      "test": {
+        "status": "passed",
+        "tested_at_utc": "2026-08-20T02:40:29.260383+00:00",
+        "database": "YOUR_DATABASE_NAME",
+        "neo4j_server": "Neo4j/5.27-aura",
+        "violation_count": 0
+      }
+    },
+    {
+      "id": "WR-08",
+      "type": "warning",
+      "title": "Relationship transformation",
+      "description": "Treats CHANGES relationships whose dimension concerns relationship, trust, or suspicion as major relationship changes; a Letter source requires distinct writer and recipient Characters and a known time, while other sources require a traceable cause or time.",
+      "cypher_query": "MATCH (source)-[change:CHANGES]->(state)\nWHERE toLower(toString(change.dimension)) CONTAINS 'relationship'\n   OR toString(change.dimension) CONTAINS 'relationship'\n   OR toString(change.dimension) CONTAINS 'trust'\n   OR toString(change.dimension) CONTAINS 'suspicion'\nOPTIONAL MATCH (writer:Character)-[:WROTE]->(source)\nOPTIONAL MATCH (source)-[:SENT_TO|ADDRESSED_TO]->(receiver:Character)\nOPTIONAL MATCH (source)-[:OCCURS_AT]->(timepoint:TimePoint)\nWITH DISTINCT source, change, state, writer, receiver, timepoint\nWHERE (source:Letter AND (\n         writer IS NULL OR receiver IS NULL OR writer = receiver OR timepoint IS NULL\n       ))\n   OR (NOT source:Letter AND timepoint IS NULL\n       AND NOT EXISTS { MATCH ()-[:CAUSES]->(source) })\nRETURN source.graph_id AS graph_id, 'WR-08' AS rule_id,\n       source.id AS entity_id, source.label AS entity_label,\n       change.dimension AS relationship_dimension,\n       writer.id AS first_character_id, receiver.id AS second_character_id,\n       'Relationship transformation lacks two characters or an intervening trace' AS detail\nORDER BY graph_id, entity_id",
+      "test": {
+        "status": "passed",
+        "tested_at_utc": "2026-08-20T02:40:29.260383+00:00",
+        "database": "YOUR_DATABASE_NAME",
+        "neo4j_server": "Neo4j/5.27-aura",
+        "violation_count": 0
+      }
+    },
+    {
+      "id": "WR-09",
+      "type": "warning",
+      "title": "Narrative fragment connectivity",
+      "description": "Warns about a Fragment that has no temporal, thematic, emotional, causal, character-based, or event-based relationship.",
+      "cypher_query": "MATCH (fragment:Fragment)\nWHERE NOT EXISTS {\n  MATCH (fragment)-[relation]-()\n  WHERE type(relation) IN ['BEFORE', 'AFTER', 'OCCURS_AT', 'MENTIONS',\n                           'SYMBOLIZES', 'INTENSIFIES', 'HAS_EMOTION',\n                           'CAUSES', 'CHANGES', 'SUPPORTED_BY', 'REVEALS',\n                           'HIDES', 'CONTRADICTS']\n}\nRETURN fragment.graph_id AS graph_id, 'WR-09' AS rule_id,\n       fragment.id AS entity_id, fragment.label AS entity_label,\n       'Fragment is isolated from all supported narrative dimensions' AS detail\nORDER BY graph_id, entity_id",
+      "test": {
+        "status": "passed",
+        "tested_at_utc": "2026-08-20T02:40:29.260383+00:00",
+        "database": "YOUR_DATABASE_NAME",
+        "neo4j_server": "Neo4j/5.27-aura",
+        "violation_count": 0
+      }
+    },
+    {
+      "id": "WR-10",
+      "type": "warning",
+      "title": "Global narrative connectivity",
+      "description": "For each graph_id, uses the smallest ID among important entity types as an anchor and warns about any Character, Letter, Event, Secret, Theme, Motif, or Fragment with no undirected path to that anchor.",
+      "cypher_query": "MATCH (candidate)\nWHERE any(label IN labels(candidate)\n          WHERE label IN ['Character', 'Letter', 'Event', 'Secret',\n                          'Theme', 'Motif', 'Fragment'])\nWITH candidate.graph_id AS graph_id, min(candidate.id) AS anchor_id\nMATCH (anchor {graph_id: graph_id, id: anchor_id})\nMATCH (entity {graph_id: graph_id})\nWHERE any(label IN labels(entity)\n          WHERE label IN ['Character', 'Letter', 'Event', 'Secret',\n                          'Theme', 'Motif', 'Fragment'])\n  AND entity <> anchor\n  AND NOT EXISTS {\n    MATCH path = shortestPath((anchor)-[*1..100]-(entity))\n  }\nRETURN entity.graph_id AS graph_id, 'WR-10' AS rule_id,\n       entity.id AS entity_id, entity.label AS entity_label,\n       anchor.id AS component_anchor_id,\n       'Important narrative entity is outside the anchor connected component' AS detail\nORDER BY graph_id, entity_id",
+      "test": {
+        "status": "passed",
+        "tested_at_utc": "2026-08-20T02:40:29.260383+00:00",
+        "database": "YOUR_DATABASE_NAME",
+        "neo4j_server": "Neo4j/5.27-aura",
+        "violation_count": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,3817 @@
+{
+  "database": "YOUR_DATABASE_NAME",
+  "exported_at_utc": "2026-08-16T03:45:42.775533+00:00",
+  "schema": {
+    "database_components": [
+      {
+        "name": "Neo4j Kernel",
+        "versions": [
+          "5.27-aura"
+        ],
+        "edition": "enterprise"
+      },
+      {
+        "name": "Cypher",
+        "versions": [
+          "5",
+          "25"
+        ],
+        "edition": ""
+      }
+    ],
+    "labels": [
+      {
+        "label": "Action"
+      },
+      {
+        "label": "Character"
+      },
+      {
+        "label": "Claim"
+      },
+      {
+        "label": "Denouement"
+      },
+      {
+        "label": "Emotion"
+      },
+      {
+        "label": "Event"
+      },
+      {
+        "label": "Fragment"
+      },
+      {
+        "label": "IncompatibleState"
+      },
+      {
+        "label": "KnowledgeState"
+      },
+      {
+        "label": "Letter"
+      },
+      {
+        "label": "Motif"
+      },
+      {
+        "label": "NarrativeGoal"
+      },
+      {
+        "label": "NarrativeNode"
+      },
+      {
+        "label": "Narrator"
+      },
+      {
+        "label": "Place"
+      },
+      {
+        "label": "SchemaRule"
+      },
+      {
+        "label": "Secret"
+      },
+      {
+        "label": "Theme"
+      },
+      {
+        "label": "TimePoint"
+      }
+    ],
+    "relationship_types": [
+      {
+        "relationshipType": "ADDRESSED_TO"
+      },
+      {
+        "relationshipType": "AFTER"
+      },
+      {
+        "relationshipType": "ASKS"
+      },
+      {
+        "relationshipType": "BEFORE"
+      },
+      {
+        "relationshipType": "BELIEVES"
+      },
+      {
+        "relationshipType": "CAUSES"
+      },
+      {
+        "relationshipType": "CHANGES"
+      },
+      {
+        "relationshipType": "CLAIMS_ABOUT"
+      },
+      {
+        "relationshipType": "CONTRADICTS"
+      },
+      {
+        "relationshipType": "DOES_NOT_KNOW"
+      },
+      {
+        "relationshipType": "HAS_EMOTION"
+      },
+      {
+        "relationshipType": "HAS_GOAL"
+      },
+      {
+        "relationshipType": "HIDES"
+      },
+      {
+        "relationshipType": "INTENSIFIES"
+      },
+      {
+        "relationshipType": "KNOWS"
+      },
+      {
+        "relationshipType": "LOCATED_IN"
+      },
+      {
+        "relationshipType": "MENTIONS"
+      },
+      {
+        "relationshipType": "MISUNDERSTANDS"
+      },
+      {
+        "relationshipType": "NARRATED_BY"
+      },
+      {
+        "relationshipType": "OCCURS_AT"
+      },
+      {
+        "relationshipType": "PROVOKES"
+      },
+      {
+        "relationshipType": "RESPONDS_TO"
+      },
+      {
+        "relationshipType": "REVEALS"
+      },
+      {
+        "relationshipType": "SENT_TO"
+      },
+      {
+        "relationshipType": "SUPPORTED_BY"
+      },
+      {
+        "relationshipType": "SYMBOLIZES"
+      },
+      {
+        "relationshipType": "WROTE"
+      }
+    ],
+    "property_keys": [
+      {
+        "propertyKey": "ability"
+      },
+      {
+        "propertyKey": "act"
+      },
+      {
+        "propertyKey": "active"
+      },
+      {
+        "propertyKey": "actor_id"
+      },
+      {
+        "propertyKey": "answered_questions"
+      },
+      {
+        "propertyKey": "appearances"
+      },
+      {
+        "propertyKey": "asserted_by"
+      },
+      {
+        "propertyKey": "atmosphere"
+      },
+      {
+        "propertyKey": "authorship_status"
+      },
+      {
+        "propertyKey": "believes"
+      },
+      {
+        "propertyKey": "certainty"
+      },
+      {
+        "propertyKey": "character_id"
+      },
+      {
+        "propertyKey": "claim"
+      },
+      {
+        "propertyKey": "claim_id"
+      },
+      {
+        "propertyKey": "clock_time"
+      },
+      {
+        "propertyKey": "component_letters"
+      },
+      {
+        "propertyKey": "containment"
+      },
+      {
+        "propertyKey": "contents"
+      },
+      {
+        "propertyKey": "data"
+      },
+      {
+        "propertyKey": "description"
+      },
+      {
+        "propertyKey": "dimension"
+      },
+      {
+        "propertyKey": "dimensions"
+      },
+      {
+        "propertyKey": "does_not_know"
+      },
+      {
+        "propertyKey": "dramatic_phase"
+      },
+      {
+        "propertyKey": "effect"
+      },
+      {
+        "propertyKey": "emotion_id"
+      },
+      {
+        "propertyKey": "ending_text"
+      },
+      {
+        "propertyKey": "era"
+      },
+      {
+        "propertyKey": "final_emotion"
+      },
+      {
+        "propertyKey": "final_shadow_status"
+      },
+      {
+        "propertyKey": "final_sound"
+      },
+      {
+        "propertyKey": "final_status"
+      },
+      {
+        "propertyKey": "fragment_kind"
+      },
+      {
+        "propertyKey": "fromType"
+      },
+      {
+        "propertyKey": "goal_id"
+      },
+      {
+        "propertyKey": "graph_id"
+      },
+      {
+        "propertyKey": "holders"
+      },
+      {
+        "propertyKey": "id"
+      },
+      {
+        "propertyKey": "in_character"
+      },
+      {
+        "propertyKey": "initial_shadow_status"
+      },
+      {
+        "propertyKey": "initial_status"
+      },
+      {
+        "propertyKey": "intended_effect"
+      },
+      {
+        "propertyKey": "intensity"
+      },
+      {
+        "propertyKey": "intentional"
+      },
+      {
+        "propertyKey": "internal_conflict"
+      },
+      {
+        "propertyKey": "interpretation"
+      },
+      {
+        "propertyKey": "is_narrative_action"
+      },
+      {
+        "propertyKey": "key_claim"
+      },
+      {
+        "propertyKey": "knowledge_after"
+      },
+      {
+        "propertyKey": "knowledge_before"
+      },
+      {
+        "propertyKey": "knows"
+      },
+      {
+        "propertyKey": "label"
+      },
+      {
+        "propertyKey": "layer"
+      },
+      {
+        "propertyKey": "major_event"
+      },
+      {
+        "propertyKey": "misunderstands"
+      },
+      {
+        "propertyKey": "mode"
+      },
+      {
+        "propertyKey": "name"
+      },
+      {
+        "propertyKey": "narrative_action"
+      },
+      {
+        "propertyKey": "narrative_effect"
+      },
+      {
+        "propertyKey": "narrative_function"
+      },
+      {
+        "propertyKey": "narrative_reason"
+      },
+      {
+        "propertyKey": "narrative_role"
+      },
+      {
+        "propertyKey": "narrator_id"
+      },
+      {
+        "propertyKey": "negativeRelationship"
+      },
+      {
+        "propertyKey": "nodes"
+      },
+      {
+        "propertyKey": "number"
+      },
+      {
+        "propertyKey": "objective"
+      },
+      {
+        "propertyKey": "omniscient"
+      },
+      {
+        "propertyKey": "ontological_status"
+      },
+      {
+        "propertyKey": "opening_quote"
+      },
+      {
+        "propertyKey": "owner"
+      },
+      {
+        "propertyKey": "owners"
+      },
+      {
+        "propertyKey": "physical_mark"
+      },
+      {
+        "propertyKey": "place_id"
+      },
+      {
+        "propertyKey": "plot_function"
+      },
+      {
+        "propertyKey": "point_of_view"
+      },
+      {
+        "propertyKey": "positiveRelationship"
+      },
+      {
+        "propertyKey": "previous_state"
+      },
+      {
+        "propertyKey": "receiver_id"
+      },
+      {
+        "propertyKey": "recurrent"
+      },
+      {
+        "propertyKey": "relationshipType"
+      },
+      {
+        "propertyKey": "relationship_to_aria"
+      },
+      {
+        "propertyKey": "relationships"
+      },
+      {
+        "propertyKey": "reliability"
+      },
+      {
+        "propertyKey": "request"
+      },
+      {
+        "propertyKey": "resolution_status"
+      },
+      {
+        "propertyKey": "reveal_path"
+      },
+      {
+        "propertyKey": "role"
+      },
+      {
+        "propertyKey": "ruleType"
+      },
+      {
+        "propertyKey": "scope"
+      },
+      {
+        "propertyKey": "sensory_details"
+      },
+      {
+        "propertyKey": "sequence"
+      },
+      {
+        "propertyKey": "sound_motif"
+      },
+      {
+        "propertyKey": "status"
+      },
+      {
+        "propertyKey": "style"
+      },
+      {
+        "propertyKey": "subject"
+      },
+      {
+        "propertyKey": "subject_id"
+      },
+      {
+        "propertyKey": "support_type"
+      },
+      {
+        "propertyKey": "temperature"
+      },
+      {
+        "propertyKey": "temporal_layer"
+      },
+      {
+        "propertyKey": "temporal_role"
+      },
+      {
+        "propertyKey": "timepoint_id"
+      },
+      {
+        "propertyKey": "toType"
+      },
+      {
+        "propertyKey": "tone"
+      },
+      {
+        "propertyKey": "traits"
+      },
+      {
+        "propertyKey": "truth_status"
+      },
+      {
+        "propertyKey": "type"
+      },
+      {
+        "propertyKey": "unanswered_questions"
+      },
+      {
+        "propertyKey": "until_letter"
+      },
+      {
+        "propertyKey": "valid_at"
+      },
+      {
+        "propertyKey": "valid_during"
+      },
+      {
+        "propertyKey": "valid_from"
+      },
+      {
+        "propertyKey": "visualisation"
+      },
+      {
+        "propertyKey": "writer_id"
+      },
+      {
+        "propertyKey": "writing_style_emotional_temperature"
+      },
+      {
+        "propertyKey": "writing_style_figurative_language"
+      },
+      {
+        "propertyKey": "writing_style_punctuation"
+      },
+      {
+        "propertyKey": "writing_style_self_disclosure"
+      },
+      {
+        "propertyKey": "writing_style_sensory_focus"
+      },
+      {
+        "propertyKey": "writing_style_sentence_pattern"
+      },
+      {
+        "propertyKey": "writing_style_vocabulary"
+      },
+      {
+        "propertyKey": "year"
+      }
+    ],
+    "node_properties": [
+      {
+        "nodeType": ":`Action`:`NarrativeNode`",
+        "nodeLabels": [
+          "Action",
+          "NarrativeNode"
+        ],
+        "propertyName": "actor_id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`Action`:`NarrativeNode`",
+        "nodeLabels": [
+          "Action",
+          "NarrativeNode"
+        ],
+        "propertyName": "description",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`Action`:`NarrativeNode`",
+        "nodeLabels": [
+          "Action",
+          "NarrativeNode"
+        ],
+        "propertyName": "graph_id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`Action`:`NarrativeNode`",
+        "nodeLabels": [
+          "Action",
+          "NarrativeNode"
+        ],
+        "propertyName": "id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`Action`:`NarrativeNode`",
+        "nodeLabels": [
+          "Action",
+          "NarrativeNode"
+        ],
+        "propertyName": "label",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`Action`:`NarrativeNode`",
+        "nodeLabels": [
+          "Action",
+          "NarrativeNode"
+        ],
+        "propertyName": "status",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`Action`:`NarrativeNode`",
+        "nodeLabels": [
+          "Action",
+          "NarrativeNode"
+        ],
+        "propertyName": "type",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`Character`:`NarrativeNode`",
+        "nodeLabels": [
+          "Character",
+          "NarrativeNode"
+        ],
+        "propertyName": "ability",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": false
+      },
+      {
+        "nodeType": ":`Character`:`NarrativeNode`",
+        "nodeLabels": [
+          "Character",
+          "NarrativeNode"
+        ],
+        "propertyName": "containment",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": false
+      },
+      {
+        "nodeType": ":`Character`:`NarrativeNode`",
+        "nodeLabels": [
+          "Character",
+          "NarrativeNode"
+        ],
+        "propertyName": "description",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`Character`:`NarrativeNode`",
+        "nodeLabels": [
+          "Character",
+          "NarrativeNode"
+        ],
+        "propertyName": "era",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": false
+      },
+      {
+        "nodeType": ":`Character`:`NarrativeNode`",
+        "nodeLabels": [
+          "Character",
+          "NarrativeNode"
+        ],
+        "propertyName": "final_shadow_status",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": false
+      },
+      {
+        "nodeType": ":`Character`:`NarrativeNode`",
+        "nodeLabels": [
+          "Character",
+          "NarrativeNode"
+        ],
+        "propertyName": "graph_id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`Character`:`NarrativeNode`",
+        "nodeLabels": [
+          "Character",
+          "NarrativeNode"
+        ],
+        "propertyName": "id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`Character`:`NarrativeNode`",
+        "nodeLabels": [
+          "Character",
+          "NarrativeNode"
+        ],
+        "propertyName": "initial_shadow_status",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": false
+      },
+      {
+        "nodeType": ":`Character`:`NarrativeNode`",
+        "nodeLabels": [
+          "Character",
+          "NarrativeNode"
+        ],
+        "propertyName": "internal_conflict",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": false
+      },
+      {
+        "nodeType": ":`Character`:`NarrativeNode`",
+        "nodeLabels": [
+          "Character",
+          "NarrativeNode"
+        ],
+        "propertyName": "label",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`Character`:`NarrativeNode`",
+        "nodeLabels": [
+          "Character",
+          "NarrativeNode"
+        ],
+        "propertyName": "objective",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": false
+      },
+      {
+        "nodeType": ":`Character`:`NarrativeNode`",
+        "nodeLabels": [
+          "Character",
+          "NarrativeNode"
+        ],
+        "propertyName": "ontological_status",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": false
+      },
+      {
+        "nodeType": ":`Character`:`NarrativeNode`",
+        "nodeLabels": [
+          "Character",
+          "NarrativeNode"
+        ],
+        "propertyName": "physical_mark",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": false
+      },
+      {
+        "nodeType": ":`Character`:`NarrativeNode`",
+        "nodeLabels": [
+          "Character",
+          "NarrativeNode"
+        ],
+        "propertyName": "relationship_to_aria",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": false
+      },
+      {
+        "nodeType": ":`Character`:`NarrativeNode`",
+        "nodeLabels": [
+          "Character",
+          "NarrativeNode"
+        ],
+        "propertyName": "reliability",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": false
+      },
+      {
+        "nodeType": ":`Character`:`NarrativeNode`",
+        "nodeLabels": [
+          "Character",
+          "NarrativeNode"
+        ],
+        "propertyName": "role",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`Character`:`NarrativeNode`",
+        "nodeLabels": [
+          "Character",
+          "NarrativeNode"
+        ],
+        "propertyName": "traits",
+        "propertyTypes": [
+          "LIST<STRING NOT NULL> NOT NULL"
+        ],
+        "mandatory": false
+      },
+      {
+        "nodeType": ":`Character`:`NarrativeNode`",
+        "nodeLabels": [
+          "Character",
+          "NarrativeNode"
+        ],
+        "propertyName": "type",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`Character`:`NarrativeNode`",
+        "nodeLabels": [
+          "Character",
+          "NarrativeNode"
+        ],
+        "propertyName": "writing_style_emotional_temperature",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": false
+      },
+      {
+        "nodeType": ":`Character`:`NarrativeNode`",
+        "nodeLabels": [
+          "Character",
+          "NarrativeNode"
+        ],
+        "propertyName": "writing_style_figurative_language",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": false
+      },
+      {
+        "nodeType": ":`Character`:`NarrativeNode`",
+        "nodeLabels": [
+          "Character",
+          "NarrativeNode"
+        ],
+        "propertyName": "writing_style_punctuation",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": false
+      },
+      {
+        "nodeType": ":`Character`:`NarrativeNode`",
+        "nodeLabels": [
+          "Character",
+          "NarrativeNode"
+        ],
+        "propertyName": "writing_style_self_disclosure",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": false
+      },
+      {
+        "nodeType": ":`Character`:`NarrativeNode`",
+        "nodeLabels": [
+          "Character",
+          "NarrativeNode"
+        ],
+        "propertyName": "writing_style_sensory_focus",
+        "propertyTypes": [
+          "LIST<STRING NOT NULL> NOT NULL"
+        ],
+        "mandatory": false
+      },
+      {
+        "nodeType": ":`Character`:`NarrativeNode`",
+        "nodeLabels": [
+          "Character",
+          "NarrativeNode"
+        ],
+        "propertyName": "writing_style_sentence_pattern",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`Character`:`NarrativeNode`",
+        "nodeLabels": [
+          "Character",
+          "NarrativeNode"
+        ],
+        "propertyName": "writing_style_vocabulary",
+        "propertyTypes": [
+          "LIST<STRING NOT NULL> NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`Claim`:`NarrativeNode`",
+        "nodeLabels": [
+          "Claim",
+          "NarrativeNode"
+        ],
+        "propertyName": "asserted_by",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`Claim`:`NarrativeNode`",
+        "nodeLabels": [
+          "Claim",
+          "NarrativeNode"
+        ],
+        "propertyName": "description",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`Claim`:`NarrativeNode`",
+        "nodeLabels": [
+          "Claim",
+          "NarrativeNode"
+        ],
+        "propertyName": "graph_id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`Claim`:`NarrativeNode`",
+        "nodeLabels": [
+          "Claim",
+          "NarrativeNode"
+        ],
+        "propertyName": "id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`Claim`:`NarrativeNode`",
+        "nodeLabels": [
+          "Claim",
+          "NarrativeNode"
+        ],
+        "propertyName": "label",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`Claim`:`NarrativeNode`",
+        "nodeLabels": [
+          "Claim",
+          "NarrativeNode"
+        ],
+        "propertyName": "subject_id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`Claim`:`NarrativeNode`",
+        "nodeLabels": [
+          "Claim",
+          "NarrativeNode"
+        ],
+        "propertyName": "truth_status",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`Claim`:`NarrativeNode`",
+        "nodeLabels": [
+          "Claim",
+          "NarrativeNode"
+        ],
+        "propertyName": "type",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`Denouement`:`NarrativeNode`",
+        "nodeLabels": [
+          "Denouement",
+          "NarrativeNode"
+        ],
+        "propertyName": "answered_questions",
+        "propertyTypes": [
+          "LIST<STRING NOT NULL> NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`Denouement`:`NarrativeNode`",
+        "nodeLabels": [
+          "Denouement",
+          "NarrativeNode"
+        ],
+        "propertyName": "description",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`Denouement`:`NarrativeNode`",
+        "nodeLabels": [
+          "Denouement",
+          "NarrativeNode"
+        ],
+        "propertyName": "final_emotion",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`Denouement`:`NarrativeNode`",
+        "nodeLabels": [
+          "Denouement",
+          "NarrativeNode"
+        ],
+        "propertyName": "final_sound",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`Denouement`:`NarrativeNode`",
+        "nodeLabels": [
+          "Denouement",
+          "NarrativeNode"
+        ],
+        "propertyName": "graph_id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`Denouement`:`NarrativeNode`",
+        "nodeLabels": [
+          "Denouement",
+          "NarrativeNode"
+        ],
+        "propertyName": "id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`Denouement`:`NarrativeNode`",
+        "nodeLabels": [
+          "Denouement",
+          "NarrativeNode"
+        ],
+        "propertyName": "label",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`Denouement`:`NarrativeNode`",
+        "nodeLabels": [
+          "Denouement",
+          "NarrativeNode"
+        ],
+        "propertyName": "resolution_status",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`Denouement`:`NarrativeNode`",
+        "nodeLabels": [
+          "Denouement",
+          "NarrativeNode"
+        ],
+        "propertyName": "type",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`Denouement`:`NarrativeNode`",
+        "nodeLabels": [
+          "Denouement",
+          "NarrativeNode"
+        ],
+        "propertyName": "unanswered_questions",
+        "propertyTypes": [
+          "LIST<STRING NOT NULL> NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`Emotion`:`NarrativeNode`",
+        "nodeLabels": [
+          "Emotion",
+          "NarrativeNode"
+        ],
+        "propertyName": "description",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`Emotion`:`NarrativeNode`",
+        "nodeLabels": [
+          "Emotion",
+          "NarrativeNode"
+        ],
+        "propertyName": "graph_id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`Emotion`:`NarrativeNode`",
+        "nodeLabels": [
+          "Emotion",
+          "NarrativeNode"
+        ],
+        "propertyName": "id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`Emotion`:`NarrativeNode`",
+        "nodeLabels": [
+          "Emotion",
+          "NarrativeNode"
+        ],
+        "propertyName": "intensity",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`Emotion`:`NarrativeNode`",
+        "nodeLabels": [
+          "Emotion",
+          "NarrativeNode"
+        ],
+        "propertyName": "label",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`Emotion`:`NarrativeNode`",
+        "nodeLabels": [
+          "Emotion",
+          "NarrativeNode"
+        ],
+        "propertyName": "type",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`Event`:`NarrativeNode`",
+        "nodeLabels": [
+          "Event",
+          "NarrativeNode"
+        ],
+        "propertyName": "description",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`Event`:`NarrativeNode`",
+        "nodeLabels": [
+          "Event",
+          "NarrativeNode"
+        ],
+        "propertyName": "graph_id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`Event`:`NarrativeNode`",
+        "nodeLabels": [
+          "Event",
+          "NarrativeNode"
+        ],
+        "propertyName": "id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`Event`:`NarrativeNode`",
+        "nodeLabels": [
+          "Event",
+          "NarrativeNode"
+        ],
+        "propertyName": "label",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`Event`:`NarrativeNode`",
+        "nodeLabels": [
+          "Event",
+          "NarrativeNode"
+        ],
+        "propertyName": "major_event",
+        "propertyTypes": [
+          "BOOLEAN NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`Event`:`NarrativeNode`",
+        "nodeLabels": [
+          "Event",
+          "NarrativeNode"
+        ],
+        "propertyName": "place_id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`Event`:`NarrativeNode`",
+        "nodeLabels": [
+          "Event",
+          "NarrativeNode"
+        ],
+        "propertyName": "plot_function",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`Event`:`NarrativeNode`",
+        "nodeLabels": [
+          "Event",
+          "NarrativeNode"
+        ],
+        "propertyName": "timepoint_id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`Event`:`NarrativeNode`",
+        "nodeLabels": [
+          "Event",
+          "NarrativeNode"
+        ],
+        "propertyName": "type",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`Fragment`:`NarrativeNode`",
+        "nodeLabels": [
+          "Fragment",
+          "NarrativeNode"
+        ],
+        "propertyName": "component_letters",
+        "propertyTypes": [
+          "LIST<STRING NOT NULL> NOT NULL"
+        ],
+        "mandatory": false
+      },
+      {
+        "nodeType": ":`Fragment`:`NarrativeNode`",
+        "nodeLabels": [
+          "Fragment",
+          "NarrativeNode"
+        ],
+        "propertyName": "description",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`Fragment`:`NarrativeNode`",
+        "nodeLabels": [
+          "Fragment",
+          "NarrativeNode"
+        ],
+        "propertyName": "fragment_kind",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`Fragment`:`NarrativeNode`",
+        "nodeLabels": [
+          "Fragment",
+          "NarrativeNode"
+        ],
+        "propertyName": "graph_id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`Fragment`:`NarrativeNode`",
+        "nodeLabels": [
+          "Fragment",
+          "NarrativeNode"
+        ],
+        "propertyName": "id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`Fragment`:`NarrativeNode`",
+        "nodeLabels": [
+          "Fragment",
+          "NarrativeNode"
+        ],
+        "propertyName": "label",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`Fragment`:`NarrativeNode`",
+        "nodeLabels": [
+          "Fragment",
+          "NarrativeNode"
+        ],
+        "propertyName": "narrative_function",
+        "propertyTypes": [
+          "LIST<STRING NOT NULL> NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`Fragment`:`NarrativeNode`",
+        "nodeLabels": [
+          "Fragment",
+          "NarrativeNode"
+        ],
+        "propertyName": "reliability",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": false
+      },
+      {
+        "nodeType": ":`Fragment`:`NarrativeNode`",
+        "nodeLabels": [
+          "Fragment",
+          "NarrativeNode"
+        ],
+        "propertyName": "sensory_details",
+        "propertyTypes": [
+          "LIST<STRING NOT NULL> NOT NULL"
+        ],
+        "mandatory": false
+      },
+      {
+        "nodeType": ":`Fragment`:`NarrativeNode`",
+        "nodeLabels": [
+          "Fragment",
+          "NarrativeNode"
+        ],
+        "propertyName": "temporal_layer",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`Fragment`:`NarrativeNode`",
+        "nodeLabels": [
+          "Fragment",
+          "NarrativeNode"
+        ],
+        "propertyName": "type",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`IncompatibleState`",
+        "nodeLabels": [
+          "IncompatibleState"
+        ],
+        "propertyName": "negativeRelationship",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`IncompatibleState`",
+        "nodeLabels": [
+          "IncompatibleState"
+        ],
+        "propertyName": "positiveRelationship",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`KnowledgeState`:`NarrativeNode`",
+        "nodeLabels": [
+          "KnowledgeState",
+          "NarrativeNode"
+        ],
+        "propertyName": "believes",
+        "propertyTypes": [
+          "LIST<NOTHING> NOT NULL",
+          "LIST<STRING NOT NULL> NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`KnowledgeState`:`NarrativeNode`",
+        "nodeLabels": [
+          "KnowledgeState",
+          "NarrativeNode"
+        ],
+        "propertyName": "character_id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`KnowledgeState`:`NarrativeNode`",
+        "nodeLabels": [
+          "KnowledgeState",
+          "NarrativeNode"
+        ],
+        "propertyName": "description",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`KnowledgeState`:`NarrativeNode`",
+        "nodeLabels": [
+          "KnowledgeState",
+          "NarrativeNode"
+        ],
+        "propertyName": "does_not_know",
+        "propertyTypes": [
+          "LIST<NOTHING> NOT NULL",
+          "LIST<STRING NOT NULL> NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`KnowledgeState`:`NarrativeNode`",
+        "nodeLabels": [
+          "KnowledgeState",
+          "NarrativeNode"
+        ],
+        "propertyName": "graph_id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`KnowledgeState`:`NarrativeNode`",
+        "nodeLabels": [
+          "KnowledgeState",
+          "NarrativeNode"
+        ],
+        "propertyName": "id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`KnowledgeState`:`NarrativeNode`",
+        "nodeLabels": [
+          "KnowledgeState",
+          "NarrativeNode"
+        ],
+        "propertyName": "knows",
+        "propertyTypes": [
+          "LIST<NOTHING> NOT NULL",
+          "LIST<STRING NOT NULL> NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`KnowledgeState`:`NarrativeNode`",
+        "nodeLabels": [
+          "KnowledgeState",
+          "NarrativeNode"
+        ],
+        "propertyName": "label",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`KnowledgeState`:`NarrativeNode`",
+        "nodeLabels": [
+          "KnowledgeState",
+          "NarrativeNode"
+        ],
+        "propertyName": "misunderstands",
+        "propertyTypes": [
+          "LIST<NOTHING> NOT NULL",
+          "LIST<STRING NOT NULL> NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`KnowledgeState`:`NarrativeNode`",
+        "nodeLabels": [
+          "KnowledgeState",
+          "NarrativeNode"
+        ],
+        "propertyName": "type",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`KnowledgeState`:`NarrativeNode`",
+        "nodeLabels": [
+          "KnowledgeState",
+          "NarrativeNode"
+        ],
+        "propertyName": "valid_at",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`Letter`:`NarrativeNode`",
+        "nodeLabels": [
+          "Letter",
+          "NarrativeNode"
+        ],
+        "propertyName": "act",
+        "propertyTypes": [
+          "INTEGER NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`Letter`:`NarrativeNode`",
+        "nodeLabels": [
+          "Letter",
+          "NarrativeNode"
+        ],
+        "propertyName": "authorship_status",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": false
+      },
+      {
+        "nodeType": ":`Letter`:`NarrativeNode`",
+        "nodeLabels": [
+          "Letter",
+          "NarrativeNode"
+        ],
+        "propertyName": "description",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`Letter`:`NarrativeNode`",
+        "nodeLabels": [
+          "Letter",
+          "NarrativeNode"
+        ],
+        "propertyName": "dramatic_phase",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`Letter`:`NarrativeNode`",
+        "nodeLabels": [
+          "Letter",
+          "NarrativeNode"
+        ],
+        "propertyName": "emotion_id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`Letter`:`NarrativeNode`",
+        "nodeLabels": [
+          "Letter",
+          "NarrativeNode"
+        ],
+        "propertyName": "ending_text",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": false
+      },
+      {
+        "nodeType": ":`Letter`:`NarrativeNode`",
+        "nodeLabels": [
+          "Letter",
+          "NarrativeNode"
+        ],
+        "propertyName": "goal_id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`Letter`:`NarrativeNode`",
+        "nodeLabels": [
+          "Letter",
+          "NarrativeNode"
+        ],
+        "propertyName": "graph_id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`Letter`:`NarrativeNode`",
+        "nodeLabels": [
+          "Letter",
+          "NarrativeNode"
+        ],
+        "propertyName": "id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`Letter`:`NarrativeNode`",
+        "nodeLabels": [
+          "Letter",
+          "NarrativeNode"
+        ],
+        "propertyName": "intended_effect",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`Letter`:`NarrativeNode`",
+        "nodeLabels": [
+          "Letter",
+          "NarrativeNode"
+        ],
+        "propertyName": "is_narrative_action",
+        "propertyTypes": [
+          "BOOLEAN NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`Letter`:`NarrativeNode`",
+        "nodeLabels": [
+          "Letter",
+          "NarrativeNode"
+        ],
+        "propertyName": "key_claim",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": false
+      },
+      {
+        "nodeType": ":`Letter`:`NarrativeNode`",
+        "nodeLabels": [
+          "Letter",
+          "NarrativeNode"
+        ],
+        "propertyName": "knowledge_after",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": false
+      },
+      {
+        "nodeType": ":`Letter`:`NarrativeNode`",
+        "nodeLabels": [
+          "Letter",
+          "NarrativeNode"
+        ],
+        "propertyName": "knowledge_before",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": false
+      },
+      {
+        "nodeType": ":`Letter`:`NarrativeNode`",
+        "nodeLabels": [
+          "Letter",
+          "NarrativeNode"
+        ],
+        "propertyName": "label",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`Letter`:`NarrativeNode`",
+        "nodeLabels": [
+          "Letter",
+          "NarrativeNode"
+        ],
+        "propertyName": "narrative_action",
+        "propertyTypes": [
+          "LIST<STRING NOT NULL> NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`Letter`:`NarrativeNode`",
+        "nodeLabels": [
+          "Letter",
+          "NarrativeNode"
+        ],
+        "propertyName": "narrative_function",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`Letter`:`NarrativeNode`",
+        "nodeLabels": [
+          "Letter",
+          "NarrativeNode"
+        ],
+        "propertyName": "narrator_id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`Letter`:`NarrativeNode`",
+        "nodeLabels": [
+          "Letter",
+          "NarrativeNode"
+        ],
+        "propertyName": "number",
+        "propertyTypes": [
+          "INTEGER NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`Letter`:`NarrativeNode`",
+        "nodeLabels": [
+          "Letter",
+          "NarrativeNode"
+        ],
+        "propertyName": "opening_quote",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": false
+      },
+      {
+        "nodeType": ":`Letter`:`NarrativeNode`",
+        "nodeLabels": [
+          "Letter",
+          "NarrativeNode"
+        ],
+        "propertyName": "place_id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`Letter`:`NarrativeNode`",
+        "nodeLabels": [
+          "Letter",
+          "NarrativeNode"
+        ],
+        "propertyName": "receiver_id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`Letter`:`NarrativeNode`",
+        "nodeLabels": [
+          "Letter",
+          "NarrativeNode"
+        ],
+        "propertyName": "timepoint_id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`Letter`:`NarrativeNode`",
+        "nodeLabels": [
+          "Letter",
+          "NarrativeNode"
+        ],
+        "propertyName": "tone",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`Letter`:`NarrativeNode`",
+        "nodeLabels": [
+          "Letter",
+          "NarrativeNode"
+        ],
+        "propertyName": "type",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`Letter`:`NarrativeNode`",
+        "nodeLabels": [
+          "Letter",
+          "NarrativeNode"
+        ],
+        "propertyName": "writer_id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`Motif`:`NarrativeNode`",
+        "nodeLabels": [
+          "Motif",
+          "NarrativeNode"
+        ],
+        "propertyName": "appearances",
+        "propertyTypes": [
+          "LIST<STRING NOT NULL> NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`Motif`:`NarrativeNode`",
+        "nodeLabels": [
+          "Motif",
+          "NarrativeNode"
+        ],
+        "propertyName": "description",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`Motif`:`NarrativeNode`",
+        "nodeLabels": [
+          "Motif",
+          "NarrativeNode"
+        ],
+        "propertyName": "graph_id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`Motif`:`NarrativeNode`",
+        "nodeLabels": [
+          "Motif",
+          "NarrativeNode"
+        ],
+        "propertyName": "id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`Motif`:`NarrativeNode`",
+        "nodeLabels": [
+          "Motif",
+          "NarrativeNode"
+        ],
+        "propertyName": "label",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`Motif`:`NarrativeNode`",
+        "nodeLabels": [
+          "Motif",
+          "NarrativeNode"
+        ],
+        "propertyName": "narrative_role",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`Motif`:`NarrativeNode`",
+        "nodeLabels": [
+          "Motif",
+          "NarrativeNode"
+        ],
+        "propertyName": "recurrent",
+        "propertyTypes": [
+          "BOOLEAN NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`Motif`:`NarrativeNode`",
+        "nodeLabels": [
+          "Motif",
+          "NarrativeNode"
+        ],
+        "propertyName": "type",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`NarrativeGoal`:`NarrativeNode`",
+        "nodeLabels": [
+          "NarrativeGoal",
+          "NarrativeNode"
+        ],
+        "propertyName": "description",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`NarrativeGoal`:`NarrativeNode`",
+        "nodeLabels": [
+          "NarrativeGoal",
+          "NarrativeNode"
+        ],
+        "propertyName": "graph_id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`NarrativeGoal`:`NarrativeNode`",
+        "nodeLabels": [
+          "NarrativeGoal",
+          "NarrativeNode"
+        ],
+        "propertyName": "id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`NarrativeGoal`:`NarrativeNode`",
+        "nodeLabels": [
+          "NarrativeGoal",
+          "NarrativeNode"
+        ],
+        "propertyName": "label",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`NarrativeGoal`:`NarrativeNode`",
+        "nodeLabels": [
+          "NarrativeGoal",
+          "NarrativeNode"
+        ],
+        "propertyName": "owners",
+        "propertyTypes": [
+          "LIST<STRING NOT NULL> NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`NarrativeGoal`:`NarrativeNode`",
+        "nodeLabels": [
+          "NarrativeGoal",
+          "NarrativeNode"
+        ],
+        "propertyName": "scope",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`NarrativeGoal`:`NarrativeNode`",
+        "nodeLabels": [
+          "NarrativeGoal",
+          "NarrativeNode"
+        ],
+        "propertyName": "type",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`NarrativeNode`:`Narrator`",
+        "nodeLabels": [
+          "NarrativeNode",
+          "Narrator"
+        ],
+        "propertyName": "character_id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": false
+      },
+      {
+        "nodeType": ":`NarrativeNode`:`Narrator`",
+        "nodeLabels": [
+          "NarrativeNode",
+          "Narrator"
+        ],
+        "propertyName": "description",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`NarrativeNode`:`Narrator`",
+        "nodeLabels": [
+          "NarrativeNode",
+          "Narrator"
+        ],
+        "propertyName": "graph_id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`NarrativeNode`:`Narrator`",
+        "nodeLabels": [
+          "NarrativeNode",
+          "Narrator"
+        ],
+        "propertyName": "id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`NarrativeNode`:`Narrator`",
+        "nodeLabels": [
+          "NarrativeNode",
+          "Narrator"
+        ],
+        "propertyName": "label",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`NarrativeNode`:`Narrator`",
+        "nodeLabels": [
+          "NarrativeNode",
+          "Narrator"
+        ],
+        "propertyName": "omniscient",
+        "propertyTypes": [
+          "BOOLEAN NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`NarrativeNode`:`Narrator`",
+        "nodeLabels": [
+          "NarrativeNode",
+          "Narrator"
+        ],
+        "propertyName": "point_of_view",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`NarrativeNode`:`Narrator`",
+        "nodeLabels": [
+          "NarrativeNode",
+          "Narrator"
+        ],
+        "propertyName": "reliability",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`NarrativeNode`:`Narrator`",
+        "nodeLabels": [
+          "NarrativeNode",
+          "Narrator"
+        ],
+        "propertyName": "type",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`NarrativeNode`:`Place`",
+        "nodeLabels": [
+          "NarrativeNode",
+          "Place"
+        ],
+        "propertyName": "atmosphere",
+        "propertyTypes": [
+          "LIST<STRING NOT NULL> NOT NULL"
+        ],
+        "mandatory": false
+      },
+      {
+        "nodeType": ":`NarrativeNode`:`Place`",
+        "nodeLabels": [
+          "NarrativeNode",
+          "Place"
+        ],
+        "propertyName": "contents",
+        "propertyTypes": [
+          "LIST<STRING NOT NULL> NOT NULL"
+        ],
+        "mandatory": false
+      },
+      {
+        "nodeType": ":`NarrativeNode`:`Place`",
+        "nodeLabels": [
+          "NarrativeNode",
+          "Place"
+        ],
+        "propertyName": "description",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`NarrativeNode`:`Place`",
+        "nodeLabels": [
+          "NarrativeNode",
+          "Place"
+        ],
+        "propertyName": "graph_id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`NarrativeNode`:`Place`",
+        "nodeLabels": [
+          "NarrativeNode",
+          "Place"
+        ],
+        "propertyName": "id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`NarrativeNode`:`Place`",
+        "nodeLabels": [
+          "NarrativeNode",
+          "Place"
+        ],
+        "propertyName": "label",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`NarrativeNode`:`Place`",
+        "nodeLabels": [
+          "NarrativeNode",
+          "Place"
+        ],
+        "propertyName": "narrative_role",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": false
+      },
+      {
+        "nodeType": ":`NarrativeNode`:`Place`",
+        "nodeLabels": [
+          "NarrativeNode",
+          "Place"
+        ],
+        "propertyName": "owner",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": false
+      },
+      {
+        "nodeType": ":`NarrativeNode`:`Place`",
+        "nodeLabels": [
+          "NarrativeNode",
+          "Place"
+        ],
+        "propertyName": "sensory_details",
+        "propertyTypes": [
+          "LIST<STRING NOT NULL> NOT NULL"
+        ],
+        "mandatory": false
+      },
+      {
+        "nodeType": ":`NarrativeNode`:`Place`",
+        "nodeLabels": [
+          "NarrativeNode",
+          "Place"
+        ],
+        "propertyName": "sound_motif",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": false
+      },
+      {
+        "nodeType": ":`NarrativeNode`:`Place`",
+        "nodeLabels": [
+          "NarrativeNode",
+          "Place"
+        ],
+        "propertyName": "temperature",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": false
+      },
+      {
+        "nodeType": ":`NarrativeNode`:`Place`",
+        "nodeLabels": [
+          "NarrativeNode",
+          "Place"
+        ],
+        "propertyName": "type",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`NarrativeNode`:`Secret`",
+        "nodeLabels": [
+          "NarrativeNode",
+          "Secret"
+        ],
+        "propertyName": "description",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`NarrativeNode`:`Secret`",
+        "nodeLabels": [
+          "NarrativeNode",
+          "Secret"
+        ],
+        "propertyName": "final_status",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`NarrativeNode`:`Secret`",
+        "nodeLabels": [
+          "NarrativeNode",
+          "Secret"
+        ],
+        "propertyName": "graph_id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`NarrativeNode`:`Secret`",
+        "nodeLabels": [
+          "NarrativeNode",
+          "Secret"
+        ],
+        "propertyName": "holders",
+        "propertyTypes": [
+          "LIST<STRING NOT NULL> NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`NarrativeNode`:`Secret`",
+        "nodeLabels": [
+          "NarrativeNode",
+          "Secret"
+        ],
+        "propertyName": "id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`NarrativeNode`:`Secret`",
+        "nodeLabels": [
+          "NarrativeNode",
+          "Secret"
+        ],
+        "propertyName": "initial_status",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`NarrativeNode`:`Secret`",
+        "nodeLabels": [
+          "NarrativeNode",
+          "Secret"
+        ],
+        "propertyName": "label",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`NarrativeNode`:`Secret`",
+        "nodeLabels": [
+          "NarrativeNode",
+          "Secret"
+        ],
+        "propertyName": "narrative_effect",
+        "propertyTypes": [
+          "BOOLEAN NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`NarrativeNode`:`Secret`",
+        "nodeLabels": [
+          "NarrativeNode",
+          "Secret"
+        ],
+        "propertyName": "reveal_path",
+        "propertyTypes": [
+          "LIST<STRING NOT NULL> NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`NarrativeNode`:`Secret`",
+        "nodeLabels": [
+          "NarrativeNode",
+          "Secret"
+        ],
+        "propertyName": "type",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`NarrativeNode`:`Theme`",
+        "nodeLabels": [
+          "NarrativeNode",
+          "Theme"
+        ],
+        "propertyName": "description",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`NarrativeNode`:`Theme`",
+        "nodeLabels": [
+          "NarrativeNode",
+          "Theme"
+        ],
+        "propertyName": "dimensions",
+        "propertyTypes": [
+          "LIST<STRING NOT NULL> NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`NarrativeNode`:`Theme`",
+        "nodeLabels": [
+          "NarrativeNode",
+          "Theme"
+        ],
+        "propertyName": "graph_id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`NarrativeNode`:`Theme`",
+        "nodeLabels": [
+          "NarrativeNode",
+          "Theme"
+        ],
+        "propertyName": "id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`NarrativeNode`:`Theme`",
+        "nodeLabels": [
+          "NarrativeNode",
+          "Theme"
+        ],
+        "propertyName": "label",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`NarrativeNode`:`Theme`",
+        "nodeLabels": [
+          "NarrativeNode",
+          "Theme"
+        ],
+        "propertyName": "type",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`NarrativeNode`:`TimePoint`",
+        "nodeLabels": [
+          "NarrativeNode",
+          "TimePoint"
+        ],
+        "propertyName": "clock_time",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": false
+      },
+      {
+        "nodeType": ":`NarrativeNode`:`TimePoint`",
+        "nodeLabels": [
+          "NarrativeNode",
+          "TimePoint"
+        ],
+        "propertyName": "description",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`NarrativeNode`:`TimePoint`",
+        "nodeLabels": [
+          "NarrativeNode",
+          "TimePoint"
+        ],
+        "propertyName": "graph_id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`NarrativeNode`:`TimePoint`",
+        "nodeLabels": [
+          "NarrativeNode",
+          "TimePoint"
+        ],
+        "propertyName": "id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`NarrativeNode`:`TimePoint`",
+        "nodeLabels": [
+          "NarrativeNode",
+          "TimePoint"
+        ],
+        "propertyName": "label",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`NarrativeNode`:`TimePoint`",
+        "nodeLabels": [
+          "NarrativeNode",
+          "TimePoint"
+        ],
+        "propertyName": "temporal_layer",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`NarrativeNode`:`TimePoint`",
+        "nodeLabels": [
+          "NarrativeNode",
+          "TimePoint"
+        ],
+        "propertyName": "type",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`NarrativeNode`:`TimePoint`",
+        "nodeLabels": [
+          "NarrativeNode",
+          "TimePoint"
+        ],
+        "propertyName": "year",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": false
+      },
+      {
+        "nodeType": ":`SchemaRule`",
+        "nodeLabels": [
+          "SchemaRule"
+        ],
+        "propertyName": "active",
+        "propertyTypes": [
+          "BOOLEAN NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`SchemaRule`",
+        "nodeLabels": [
+          "SchemaRule"
+        ],
+        "propertyName": "fromType",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`SchemaRule`",
+        "nodeLabels": [
+          "SchemaRule"
+        ],
+        "propertyName": "relationshipType",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`SchemaRule`",
+        "nodeLabels": [
+          "SchemaRule"
+        ],
+        "propertyName": "ruleType",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "nodeType": ":`SchemaRule`",
+        "nodeLabels": [
+          "SchemaRule"
+        ],
+        "propertyName": "toType",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      }
+    ],
+    "relationship_properties": [
+      {
+        "relType": ":`ADDRESSED_TO`",
+        "propertyName": "graph_id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`ADDRESSED_TO`",
+        "propertyName": "id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`ADDRESSED_TO`",
+        "propertyName": "label",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`ADDRESSED_TO`",
+        "propertyName": "type",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`AFTER`",
+        "propertyName": "graph_id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`AFTER`",
+        "propertyName": "id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`AFTER`",
+        "propertyName": "label",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`AFTER`",
+        "propertyName": "layer",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`AFTER`",
+        "propertyName": "sequence",
+        "propertyTypes": [
+          "BOOLEAN NOT NULL"
+        ],
+        "mandatory": false
+      },
+      {
+        "relType": ":`AFTER`",
+        "propertyName": "type",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`ASKS`",
+        "propertyName": "graph_id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`ASKS`",
+        "propertyName": "id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`ASKS`",
+        "propertyName": "label",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`ASKS`",
+        "propertyName": "request",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`ASKS`",
+        "propertyName": "type",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`BEFORE`",
+        "propertyName": "graph_id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`BEFORE`",
+        "propertyName": "id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`BEFORE`",
+        "propertyName": "label",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`BEFORE`",
+        "propertyName": "layer",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`BEFORE`",
+        "propertyName": "sequence",
+        "propertyTypes": [
+          "BOOLEAN NOT NULL"
+        ],
+        "mandatory": false
+      },
+      {
+        "relType": ":`BEFORE`",
+        "propertyName": "type",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`BELIEVES`",
+        "propertyName": "graph_id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`BELIEVES`",
+        "propertyName": "id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`BELIEVES`",
+        "propertyName": "label",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`BELIEVES`",
+        "propertyName": "type",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`BELIEVES`",
+        "propertyName": "valid_during",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`CAUSES`",
+        "propertyName": "graph_id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`CAUSES`",
+        "propertyName": "id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`CAUSES`",
+        "propertyName": "label",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`CAUSES`",
+        "propertyName": "type",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`CHANGES`",
+        "propertyName": "dimension",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`CHANGES`",
+        "propertyName": "graph_id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`CHANGES`",
+        "propertyName": "id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`CHANGES`",
+        "propertyName": "label",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`CHANGES`",
+        "propertyName": "previous_state",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": false
+      },
+      {
+        "relType": ":`CHANGES`",
+        "propertyName": "type",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`CLAIMS_ABOUT`",
+        "propertyName": "claim",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": false
+      },
+      {
+        "relType": ":`CLAIMS_ABOUT`",
+        "propertyName": "claim_id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": false
+      },
+      {
+        "relType": ":`CLAIMS_ABOUT`",
+        "propertyName": "graph_id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`CLAIMS_ABOUT`",
+        "propertyName": "id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`CLAIMS_ABOUT`",
+        "propertyName": "label",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`CLAIMS_ABOUT`",
+        "propertyName": "type",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`CONTRADICTS`",
+        "propertyName": "graph_id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`CONTRADICTS`",
+        "propertyName": "id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`CONTRADICTS`",
+        "propertyName": "intentional",
+        "propertyTypes": [
+          "BOOLEAN NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`CONTRADICTS`",
+        "propertyName": "label",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`CONTRADICTS`",
+        "propertyName": "subject",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": false
+      },
+      {
+        "relType": ":`CONTRADICTS`",
+        "propertyName": "type",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`DOES_NOT_KNOW`",
+        "propertyName": "graph_id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`DOES_NOT_KNOW`",
+        "propertyName": "id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`DOES_NOT_KNOW`",
+        "propertyName": "label",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`DOES_NOT_KNOW`",
+        "propertyName": "type",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`DOES_NOT_KNOW`",
+        "propertyName": "valid_during",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`HAS_EMOTION`",
+        "propertyName": "graph_id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`HAS_EMOTION`",
+        "propertyName": "id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`HAS_EMOTION`",
+        "propertyName": "label",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`HAS_EMOTION`",
+        "propertyName": "type",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`HAS_GOAL`",
+        "propertyName": "graph_id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`HAS_GOAL`",
+        "propertyName": "id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`HAS_GOAL`",
+        "propertyName": "label",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`HAS_GOAL`",
+        "propertyName": "type",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`HIDES`",
+        "propertyName": "graph_id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`HIDES`",
+        "propertyName": "id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`HIDES`",
+        "propertyName": "label",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`HIDES`",
+        "propertyName": "narrative_reason",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": false
+      },
+      {
+        "relType": ":`HIDES`",
+        "propertyName": "type",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`HIDES`",
+        "propertyName": "until_letter",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": false
+      },
+      {
+        "relType": ":`INTENSIFIES`",
+        "propertyName": "graph_id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`INTENSIFIES`",
+        "propertyName": "id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`INTENSIFIES`",
+        "propertyName": "label",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`INTENSIFIES`",
+        "propertyName": "type",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`KNOWS`",
+        "propertyName": "graph_id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`KNOWS`",
+        "propertyName": "id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`KNOWS`",
+        "propertyName": "label",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`KNOWS`",
+        "propertyName": "type",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`KNOWS`",
+        "propertyName": "valid_from",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`LOCATED_IN`",
+        "propertyName": "graph_id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`LOCATED_IN`",
+        "propertyName": "id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`LOCATED_IN`",
+        "propertyName": "label",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`LOCATED_IN`",
+        "propertyName": "type",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`MENTIONS`",
+        "propertyName": "graph_id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`MENTIONS`",
+        "propertyName": "id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`MENTIONS`",
+        "propertyName": "label",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`MENTIONS`",
+        "propertyName": "role",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": false
+      },
+      {
+        "relType": ":`MENTIONS`",
+        "propertyName": "type",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`MISUNDERSTANDS`",
+        "propertyName": "graph_id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`MISUNDERSTANDS`",
+        "propertyName": "id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`MISUNDERSTANDS`",
+        "propertyName": "interpretation",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`MISUNDERSTANDS`",
+        "propertyName": "label",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`MISUNDERSTANDS`",
+        "propertyName": "type",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`NARRATED_BY`",
+        "propertyName": "graph_id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`NARRATED_BY`",
+        "propertyName": "id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`NARRATED_BY`",
+        "propertyName": "label",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`NARRATED_BY`",
+        "propertyName": "type",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`OCCURS_AT`",
+        "propertyName": "graph_id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`OCCURS_AT`",
+        "propertyName": "id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`OCCURS_AT`",
+        "propertyName": "label",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`OCCURS_AT`",
+        "propertyName": "temporal_role",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": false
+      },
+      {
+        "relType": ":`OCCURS_AT`",
+        "propertyName": "type",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`PROVOKES`",
+        "propertyName": "effect",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": false
+      },
+      {
+        "relType": ":`PROVOKES`",
+        "propertyName": "graph_id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`PROVOKES`",
+        "propertyName": "id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`PROVOKES`",
+        "propertyName": "in_character",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": false
+      },
+      {
+        "relType": ":`PROVOKES`",
+        "propertyName": "label",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`PROVOKES`",
+        "propertyName": "type",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`RESPONDS_TO`",
+        "propertyName": "graph_id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`RESPONDS_TO`",
+        "propertyName": "id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`RESPONDS_TO`",
+        "propertyName": "label",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`RESPONDS_TO`",
+        "propertyName": "type",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`REVEALS`",
+        "propertyName": "graph_id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`REVEALS`",
+        "propertyName": "id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`REVEALS`",
+        "propertyName": "label",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`REVEALS`",
+        "propertyName": "mode",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": false
+      },
+      {
+        "relType": ":`REVEALS`",
+        "propertyName": "type",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`SENT_TO`",
+        "propertyName": "graph_id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`SENT_TO`",
+        "propertyName": "id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`SENT_TO`",
+        "propertyName": "label",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`SENT_TO`",
+        "propertyName": "type",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`SUPPORTED_BY`",
+        "propertyName": "graph_id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`SUPPORTED_BY`",
+        "propertyName": "id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`SUPPORTED_BY`",
+        "propertyName": "label",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`SUPPORTED_BY`",
+        "propertyName": "support_type",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": false
+      },
+      {
+        "relType": ":`SUPPORTED_BY`",
+        "propertyName": "type",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`SYMBOLIZES`",
+        "propertyName": "graph_id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`SYMBOLIZES`",
+        "propertyName": "id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`SYMBOLIZES`",
+        "propertyName": "label",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`SYMBOLIZES`",
+        "propertyName": "type",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`WROTE`",
+        "propertyName": "certainty",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`WROTE`",
+        "propertyName": "graph_id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`WROTE`",
+        "propertyName": "id",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`WROTE`",
+        "propertyName": "label",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      },
+      {
+        "relType": ":`WROTE`",
+        "propertyName": "type",
+        "propertyTypes": [
+          "STRING NOT NULL"
+        ],
+        "mandatory": true
+      }
+    ],
+    "constraints": [
+      {
+        "id": 3,
+        "name": "narrative_node_key",
+        "type": "NODE_PROPERTY_UNIQUENESS",
+        "entityType": "NODE",
+        "labelsOrTypes": [
+          "NarrativeNode"
+        ],
+        "properties": [
+          "graph_id",
+          "id"
+        ],
+        "enforcedLabel": null,
+        "ownedIndex": "narrative_node_key",
+        "propertyType": null
+      }
+    ],
+    "indexes": [
+      {
+        "id": 1,
+        "name": "index_1b9dcc97",
+        "state": "ONLINE",
+        "populationPercent": 100.0,
+        "type": "LOOKUP",
+        "entityType": "RELATIONSHIP",
+        "labelsOrTypes": null,
+        "properties": null,
+        "indexProvider": "token-lookup-1.0",
+        "owningConstraint": null,
+        "lastRead": "2026-07-26T19:47:52.318000000+00:00",
+        "readCount": 19
+      },
+      {
+        "id": 0,
+        "name": "index_460996c0",
+        "state": "ONLINE",
+        "populationPercent": 100.0,
+        "type": "LOOKUP",
+        "entityType": "NODE",
+        "labelsOrTypes": null,
+        "properties": null,
+        "indexProvider": "token-lookup-1.0",
+        "owningConstraint": null,
+        "lastRead": "2026-08-15T03:36:09.871000000+00:00",
+        "readCount": 1519
+      },
+      {
+        "id": 2,
+        "name": "narrative_node_key",
+        "state": "ONLINE",
+        "populationPercent": 100.0,
+        "type": "RANGE",
+        "entityType": "NODE",
+        "labelsOrTypes": [
+          "NarrativeNode"
+        ],
+        "properties": [
+          "graph_id",
+          "id"
+        ],
+        "indexProvider": "range-1.0",
+        "owningConstraint": "narrative_node_key",
+        "lastRead": "2026-07-22T03:24:42.998000000+00:00",
+        "readCount": 1052
+      }
+    ]
+  }
+}
