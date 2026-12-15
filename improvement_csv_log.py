@@ -41,6 +41,14 @@ def utc_now() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="milliseconds")
 
 
+def _add_exception_note(exc: BaseException, note: str) -> None:
+    if hasattr(exc, "add_note"):
+        exc.add_note(note)
+    else:
+        # Preserve diagnostic notes on Python 3.10 without masking the error.
+        exc.__notes__ = [*getattr(exc, "__notes__", []), note]
+
+
 class LoopExceptionLog:
     """Append full exceptions immediately; create no file for an error-free run."""
 
@@ -67,7 +75,7 @@ class LoopExceptionLog:
             with self.path.open("a", encoding="utf-8") as output:
                 output.write(entry)
         except OSError as logging_error:
-            exc.add_note(f"Exception log output failed: {type(logging_error).__name__}: {logging_error}")
+            _add_exception_note(exc, f"Exception log output failed: {type(logging_error).__name__}: {logging_error}")
 
 
 class ImprovementCSVLog:
@@ -86,7 +94,7 @@ class ImprovementCSVLog:
         self.output.flush()
 
     def write(self, row_type: str, **fields: Any) -> None:
-        processing_error = sys.exception()
+        processing_error = sys.exc_info()[1]
         try:
             self.writer.writerow({
                 "run_id": self.run_id, "graph_id": self.graph_id,
@@ -96,7 +104,7 @@ class ImprovementCSVLog:
         except Exception as exc:
             if processing_error is None:
                 raise
-            processing_error.add_note(f"CSV output failed: {type(exc).__name__}: {exc}")
+            _add_exception_note(processing_error, f"CSV output failed: {type(exc).__name__}: {exc}")
 
     def close(self) -> None:
         self.output.close()
