@@ -5,6 +5,7 @@ from getpass import getpass
 import json
 import os
 from pathlib import Path
+import re
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -22,7 +23,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--username", default="neo4j")
     parser.add_argument("--database", default="neo4j")
     parser.add_argument("--openai-name", default="NarrativeAPI")
-    parser.add_argument("--model", default="gpt-5.6-luna")
+    parser.add_argument("--model", required=True, help="Model ID available to your API account.")
     parser.add_argument("--reasoning-effort", default="low")
     parser.add_argument("--max-neighbor-nodes", type=int, default=10)
     parser.add_argument("--letter-count", type=int, default=3)
@@ -45,6 +46,10 @@ def parse_args() -> argparse.Namespace:
 def main() -> None:
     args = parse_args()
     output_path = args.output.resolve()
+    if not re.fullmatch(r"[A-Za-z][A-Za-z0-9_-]*", args.graph_id):
+        raise SystemExit("--graph-id must start with an English letter and contain only letters, digits, _ or -")
+    if not args.model.strip():
+        raise SystemExit("--model cannot be empty")
     if args.max_neighbor_nodes < 1:
         raise SystemExit("--max-neighbor-nodes must be at least 1")
     for name in ("letter_count", "max_rounds", "inactivity_patience"):

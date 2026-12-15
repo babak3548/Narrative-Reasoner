@@ -7,7 +7,7 @@ proposal can be validated before any later commit workflow is considered.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 import hashlib
 import json
 from pathlib import Path
@@ -585,7 +585,7 @@ class Neo4jConfig:
 
     uri: str
     username: str
-    password: str
+    password: str = field(repr=False)
     database: str
     graph_id: str
     model: str

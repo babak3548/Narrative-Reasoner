@@ -61,7 +61,7 @@ class TestStorySkeletonGenerator(unittest.TestCase):
 
     @staticmethod
     def configured_graph_id() -> str:
-        return Neo4jConfig.from_json().graph_id
+        return "unit_test_story"
 
     def test_build_skeleton_prompt(self) -> None:
         graph_id = self.configured_graph_id()
@@ -316,7 +316,7 @@ class TestStorySkeletonGenerator(unittest.TestCase):
     )
     def test_call_openai_api(self) -> None:
         generator = StorySkeletonGenerator(
-            graph_id=self.configured_graph_id()
+            graph_id=Neo4jConfig.from_json().graph_id
         )
 
         raw_response = generator.call_openai_api(

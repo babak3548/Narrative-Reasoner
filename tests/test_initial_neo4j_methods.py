@@ -1,6 +1,7 @@
 """Initial integration tests for the Neo4j narrative database."""
 
 import json
+import os
 from pathlib import Path
 import unittest
 
@@ -13,6 +14,10 @@ truststore.inject_into_ssl()
 CONFIG_PATH = Path(__file__).resolve().parents[1] / "config.json"
 
 
+@unittest.skipUnless(
+    os.getenv("RUN_NEO4J_CONNECTION_INTEGRATION") == "1",
+    "Set RUN_NEO4J_CONNECTION_INTEGRATION=1 for a real Neo4j connection.",
+)
 class TestInitialNeo4jMethods(unittest.TestCase):
     """Connection and basic-query tests; add new initial tests to this class."""
 

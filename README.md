@@ -48,7 +48,7 @@ The current execution order is:
 4. Ask a separate LLM judge call to compare the actual before/after graph data.
 5. Promote the candidate only when both structural and literary checks pass.
 
-Verification therefore happens **before promotion to the main graph**. Invalid candidates are rejected without replacing the source graph. Promotion also checks that the source has not changed since the proposal began, and replaces it atomically with the accepted candidate.
+Verification therefore happens **before promotion to the main graph**. Invalid candidates are rejected without replacing the source graph. Promotion checks the source snapshot before starting its write transaction, then replaces the source atomically with the accepted candidate. The snapshot check does not lock out concurrent writers. Run only one graph-writing workflow per `graph_id` at a time; concurrent runs also share the same temporary namespace.
 
 ### 4. Judge literary improvement
 
@@ -216,6 +216,21 @@ This command makes real model requests and database writes. It uses `max_rounds`
 Reads the current graph selected by `graph_id` and writes the final letters to `outputs\garph_letters.txt` (the filename currently uses this spelling). The graph's existing `Letter` nodes determine the count and order. To use the improved story, run this after step 4.
 
 This writer resumes from the completed prefix in that file. For a different graph, or to regenerate prose after further graph changes, first preserve the old file outside that output path; otherwise it will be treated as already generated content.
+
+## Tests
+
+Run the offline suite without credentials or a local `config.json`:
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
+
+Live tests are skipped unless their individual `RUN_*_INTEGRATION` environment
+variable is set to `1`. For the connection-only Neo4j test, use
+`RUN_NEO4J_CONNECTION_INTEGRATION=1`. Live tests require your private configuration
+and may make billable model requests or write to the configured database, as
+described by each test's skip message. GitHub Actions runs the offline suite on
+Windows and Linux with Python 3.10 and 3.12.
 
 ## Main files
 

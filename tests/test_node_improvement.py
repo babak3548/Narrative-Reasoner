@@ -132,7 +132,9 @@ class TestGenericNodeContext(unittest.TestCase):
         with TemporaryDirectory() as folder:
             path = Path(folder) / "config.json"
             path.write_text(json.dumps(base), encoding="utf-8")
-            self.assertEqual(Neo4jConfig.from_json(path).max_neighbor_nodes, DEFAULT_MAX_NEIGHBOR_NODES)
+            config = Neo4jConfig.from_json(path)
+            self.assertEqual(config.max_neighbor_nodes, DEFAULT_MAX_NEIGHBOR_NODES)
+            self.assertNotIn(base["password"], repr(config))
             for value in (4, 0, -1, True, 1.5, "10"):
                 path.write_text(json.dumps({**base, "max_neighbor_nodes": value}), encoding="utf-8")
                 if value == 4:
