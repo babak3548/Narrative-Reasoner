@@ -8,5 +8,6 @@ config.json
 /AGENTS.md
 /article.md
 article_draft.md
+/generate_commands.txt
 /outputs/
 /test_outputs/
